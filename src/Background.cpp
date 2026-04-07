@@ -21,7 +21,10 @@ bool GameBackground::Download() {
             // Background
 
                 DownloadImage(backgroundNom, "image/Logo/Nom.png") &&
+                DownloadImage(backgroundFrame, "image/Logo/Frame.png") &&
+                
                 DownloadImage(backgroundMenu, "image/Background/BackgroundMenu.png") &&
+                DownloadImage(backgroundSettings, "image/Background/BackgroundMenu.png") &&
                 DownloadImage(backgroundAbout, "image/Background/BackgroundAbout.png") &&
                 DownloadImage(backgroundLoading, "image/Background/backgroundLoading.png") &&
                 DownloadImage(backgroundStart, "image/Background/BackgroundGame.png") &&
@@ -29,8 +32,8 @@ bool GameBackground::Download() {
                 DownloadImage(backgroundGameOverAnimation, "image/Background/BackgroundGameOverAnimation.png") &&
                 
                 DownloadImage(backgroundHeath, "image/Logo/Heath.png") &&
-                DownloadImage(backgroundFrameScore, "image/Logo/CaderScore.png") &&
-                DownloadImage(backgroundFrameHealt, "image/Logo/CaderHealt.png") &&
+                DownloadImage(backgroundFrameScore, "image/Logo/Frame.png") &&
+                DownloadImage(backgroundFrameHealt, "image/Logo/FrameHealt.png") &&
                 DownloadImage(backgroundDragon, "image/Logo/Dragon.png") &&
                 DownloadImage(backgroundDragonAnimation, "image/Logo/DragonAnimation.png") &&
 
@@ -38,6 +41,8 @@ bool GameBackground::Download() {
 
                 DownloadImage(buttonStart, "image/Button/ButtonStart.png") &&
                 DownloadImage(buttonStartAnimation, "image/Button/ButtonStartAnimation.png") &&
+                DownloadImage(buttonSettings, "image/Button/ButtonSettings.png") &&
+                DownloadImage(buttonSettingsAnimation, "image/Button/ButtonSettingsAnimation.png") &&
                 DownloadImage(buttonAbout, "image/Button/ButtonAbout.png") &&
                 DownloadImage(buttonAboutAnimation, "image/Button/ButtonAboutAnimation.png") &&
                 DownloadImage(buttonExit, "image/Button/ButtonExit.png") &&

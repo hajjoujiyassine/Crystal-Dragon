@@ -25,6 +25,7 @@ using namespace std;
 
                 Sprite spriteBackgroundMenu;
                 Sprite spriteBackgroundLoading;
+                Sprite spriteBackgroundSettings;
                 Sprite spriteBackgroundAbout;
                 Sprite spriteBackgroundStart;
                 Sprite spriteBackgroundGameOver;
@@ -32,6 +33,7 @@ using namespace std;
             // Logo
 
                 Sprite spriteBackgroundNom;
+                Sprite spriteBackgroundFrame;
                 Sprite spriteBackgroundHeath1;
                 Sprite spriteBackgroundHeath2;
                 Sprite spriteBackgroundHeath3;
@@ -45,6 +47,8 @@ using namespace std;
                 Sprite spriteButtonAbout;
                 Sprite spriteButtonExit;
                 Sprite spriteButtonBack;
+                Sprite spriteButtonSettings;
+
                 Sprite spriteButtonSound;
                 Sprite spriteButtonMute;
 
@@ -55,6 +59,7 @@ using namespace std;
                 Sprite spriteButtonAboutAnimation;
                 Sprite spriteButtonExitAnimation;
                 Sprite spriteButtonBackAnimation;
+                Sprite spriteButtonSettingsAnimation;
 
                 Sprite spriteButtonReplayGameOverAnimation;
                 Sprite spriteButtonBackGameOverAnimation;
@@ -75,6 +80,7 @@ using namespace std;
                 bool wasHoverReplay = false;
                 bool wasHoverBackGameOver = false;
                 bool wasHoverBack = false;
+                bool wasHoverSettings = false;
 
             // Full Background
                 static void SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window);

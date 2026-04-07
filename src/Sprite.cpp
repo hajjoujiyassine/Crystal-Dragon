@@ -9,11 +9,13 @@ using namespace std;
 
         spriteBackgroundMenu(texture.backgroundMenu),
         spriteBackgroundLoading(texture.backgroundLoading),
+        spriteBackgroundSettings(texture.backgroundSettings),
         spriteBackgroundAbout(texture.backgroundAbout),
         spriteBackgroundStart(texture.backgroundStart),
         spriteBackgroundGameOver(texture.backgroundGameOver),
 
         spriteBackgroundNom(texture.backgroundNom),
+        spriteBackgroundFrame(texture.backgroundFrame),
         spriteBackgroundHeath1(texture.backgroundHeath),
         spriteBackgroundHeath2(texture.backgroundHeath),
         spriteBackgroundHeath3(texture.backgroundHeath),
@@ -24,6 +26,7 @@ using namespace std;
         spriteButtonStart(texture.buttonStart),
         spriteButtonAbout(texture.buttonAbout),
         spriteButtonExit(texture.buttonExit),
+        spriteButtonSettings(texture.buttonSettings),
         spriteButtonSound(texture.buttonSound),
         spriteButtonMute(texture.buttonMute),
         spriteButtonBack(texture.buttonBack),
@@ -33,58 +36,50 @@ using namespace std;
         spriteButtonStartAnimation(texture.buttonStartAnimation),
         spriteButtonAboutAnimation(texture.buttonAboutAnimation),
         spriteButtonExitAnimation(texture.buttonExitAnimation),
+        spriteButtonSettingsAnimation(texture.buttonSettingsAnimation),
         spriteButtonBackAnimation(texture.buttonBackAnimation),
         spriteButtonReplayGameOverAnimation(texture.buttonReplayGameOverAnimation),
-        spriteButtonBackGameOverAnimation(texture.buttonBackGameOverAnimation) {
+        spriteButtonBackGameOverAnimation(texture.buttonBackGameOverAnimation) {   
+    
+        player.setScale({0.25f, 0.25f});
+        player.setPosition({playerX, playerY});
+
+        SpriteBackground(spriteBackgroundMenu, texture.backgroundMenu, window);
+        SpriteBackground(spriteBackgroundLoading, texture.backgroundLoading, window);
+        SpriteBackground(spriteBackgroundSettings, texture.backgroundSettings, window);
+        SpriteBackground(spriteBackgroundAbout, texture.backgroundAbout, window);
+        SpriteBackground(spriteBackgroundStart, texture.backgroundStart, window);
+        SpriteBackground(spriteBackgroundGameOver, texture.backgroundGameOver, window);
+
+        spriteBackgroundNom.setPosition({350.f, 30.f});
+        spriteBackgroundFrame.setPosition({160.f, 0.f});
         
-        // Player
+        spriteBackgroundHeath2.setPosition({1175.f, 45.f});
+        spriteBackgroundHeath1.setPosition({1075.f, 45.f});
+        spriteBackgroundHeath3.setPosition({1275.f, 45.f});
+        spriteBackgroundFrameHeath.setPosition({950.f, 0.f});
+        spriteBackgroundFrameScore.setPosition({50.f, 0.f});
+        spriteBackgroundDragone.setPosition({1120.f, 0.f});
 
-            player.setScale({0.25f, 0.25f});
-            player.setPosition({playerX, playerY});
+        spriteBackgroundNom.setScale({.55f, 0.4f});
+        spriteBackgroundFrame.setScale({.8f, .8f});
+        spriteBackgroundHeath1.setScale({0.04f, 0.04f});
+        spriteBackgroundHeath2.setScale({0.04f, 0.04f});
+        spriteBackgroundHeath3.setScale({0.04f, 0.04f});
+        spriteBackgroundFrameHeath.setScale({.35f, .4f});
+        spriteBackgroundFrameScore.setScale({.35f, .3f});
+        spriteBackgroundDragone.setScale({0.4f, 0.4f});
 
-        // Background
+        spriteButtonStart.setPosition({550.f, 370.f});
+        spriteButtonSettings.setPosition({550.f, 490.f});
+        spriteButtonAbout.setPosition({550.f, 610.f});
+        spriteButtonExit.setPosition({550.f, 730.f});
+        spriteButtonBack.setPosition({500.f, 750.f});
 
-            SpriteBackground(spriteBackgroundMenu, texture.backgroundMenu, window);
-            SpriteBackground(spriteBackgroundLoading, texture.backgroundLoading, window);
-            SpriteBackground(spriteBackgroundAbout, texture.backgroundAbout, window);
-            SpriteBackground(spriteBackgroundStart, texture.backgroundStart, window);
-            SpriteBackground(spriteBackgroundGameOver, texture.backgroundGameOver, window);
-
-        // Logo
-
-            // Position
-
-            spriteBackgroundNom.setPosition({350.f, 30.f});
-            spriteBackgroundHeath2.setPosition({1175.f, 45.f});
-            spriteBackgroundHeath1.setPosition({1075.f, 45.f});
-            spriteBackgroundHeath3.setPosition({1275.f, 45.f});
-            spriteBackgroundFrameHeath.setPosition({950.f, 0.f});
-            spriteBackgroundFrameScore.setPosition({50.f, 0.f});
-            spriteBackgroundDragone.setPosition({1120.f, 0.f});
-
-            // Scale
-
-            spriteBackgroundNom.setScale({.55f, 0.4f});
-            spriteBackgroundHeath1.setScale({0.04f, 0.04f});
-            spriteBackgroundHeath2.setScale({0.04f, 0.04f});
-            spriteBackgroundHeath3.setScale({0.04f, 0.04f});
-            spriteBackgroundFrameHeath.setScale({.35f, .4f});
-            spriteBackgroundFrameScore.setScale({.35f, .3f});
-            spriteBackgroundDragone.setScale({0.4f, 0.4f});
-
-        // Button
-
-            spriteButtonStart.setPosition({550.f, 420.f});
-            spriteButtonAbout.setPosition({550.f, 550.f});
-            spriteButtonExit.setPosition({550.f, 670.f});
-            spriteButtonBack.setPosition({500.f, 750.f});
-
-            spriteButtonSound.setPosition({50.f, 50.f});
-            spriteButtonSound.setScale({0.4, 0.4f});
-            spriteButtonMute.setPosition({20.f, 20.f});
-
-            spriteButtonReplayGameOver.setPosition({200.f, 630.f});
-            spriteButtonBackGameOver.setPosition({200.f, 750.f});
+        spriteButtonSound.setPosition({50.f, 50.f});
+       
+        spriteButtonReplayGameOver.setPosition({200.f, 630.f});
+        spriteButtonBackGameOver.setPosition({200.f, 750.f});
     }
 
     void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute,GameSound &Hover) {
@@ -107,13 +102,15 @@ using namespace std;
             if (isHoverExit && !wasHoverExit) {
                 Hover.playHover();
             }
-            bool isHoverSound = spriteButtonSound.getGlobalBounds().contains(mousePos);
-            if (isHoverSound && !wasHoverSound) {
+
+            bool isHoverSettings= spriteButtonSettings.getGlobalBounds().contains(mousePos);
+            if (isHoverSettings && !wasHoverSettings) {
                 Hover.playHover();
             }
-            wasHoverSound = isHoverSound;
+
+            wasHoverSettings = isHoverSettings;
             wasHoverExit = isHoverExit;
-              wasHoverAbout = isHoverAbout;
+            wasHoverAbout = isHoverAbout;
             wasHoverStart = isHoverStart;
             
             if (isHoverStart){
@@ -127,7 +124,15 @@ using namespace std;
                 spriteBackgroundDragone.setTexture(texture.backgroundDragon);
             }
 
-            
+            if (isHoverSettings){
+                spriteButtonSettings.setScale({0.31f, 0.31f});
+                spriteButtonSettings.setTexture(texture.buttonSettingsAnimation);
+            }   
+            else {
+                spriteButtonSettings.setScale({0.3f, 0.3f});
+                spriteButtonSettings.setTexture(texture.buttonSettings);
+            }
+
           
             if (isHoverAbout) {
                 spriteButtonAbout.setScale({0.325f, 0.325f});
@@ -153,17 +158,11 @@ using namespace std;
                 spriteButtonSound.setTexture(texture.buttonSound, true);
             }
 
-            
-            if (isHoverSound) {
-                spriteButtonSound.setScale({0.11f, 0.11f});
-            } else {
-                spriteButtonSound.setScale({0.1f, 0.1f});
-            }
         } else {
             wasHoverStart = false;
             wasHoverAbout = false;
             wasHoverExit = false;
-            wasHoverSound = false;
+            wasHoverSettings = false;
         }
 
         if (MenuOption == MenuState::Game && GameOption == GameState::GameOver) {
@@ -218,8 +217,45 @@ using namespace std;
                 spriteButtonBack.setTexture(texture.buttonBack);
             }
             
+        }
+
+        if (MenuOption == MenuState::Settings) {
+
+            bool isHoverSound = spriteButtonSound.getGlobalBounds().contains(mousePos);
+            if (isHoverSound && !wasHoverSound) {
+                Hover.playHover();
+            }
+
+            bool isHoverBack = spriteButtonBack.getGlobalBounds().contains(mousePos);
+            if (isHoverBack && !wasHoverBack) {
+                Hover.playHover();
+            }
+            wasHoverBack = isHoverBack;
+            wasHoverSound = isHoverSound;
+            
+            if (isHoverBack) {
+                spriteButtonBack.setScale({0.36f, 0.36f});
+                spriteButtonBack.setTexture(texture.buttonBackAnimation);
+            } else {
+                spriteButtonBack.setScale({0.35f, 0.35f});
+                spriteButtonBack.setTexture(texture.buttonBack);
+            }
+
+             if (isHoverSound) {
+                spriteButtonSound.setScale({.2f, .2f});
+            } else {
+                spriteButtonSound.setScale({.2f, .2f});
+            }
+
+            if (isMute) {
+                spriteButtonSound.setTexture(texture.buttonMute, true);
+            } else {
+                spriteButtonSound.setTexture(texture.buttonSound, true);
+            }
+            
         } else {
             wasHoverBack = false;
+            wasHoverSound = false;
         }
     }
 

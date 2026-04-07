@@ -36,8 +36,8 @@ using namespace std;
                 window.draw(sprites.spriteBackgroundMenu);
                 window.draw(sprites.spriteButtonStart);
                 window.draw(sprites.spriteButtonAbout);
+                window.draw(sprites.spriteButtonSettings);
                 window.draw(sprites.spriteButtonExit);
-                window.draw(sprites.spriteButtonSound);
 
                 window.draw(sprites.spriteBackgroundDragone);
                 window.draw(sprites.spriteBackgroundNom);
@@ -124,6 +124,15 @@ using namespace std;
 
                 break;
             }
+            
+            case MenuState::Settings: {
+                window.draw(sprites.spriteBackgroundSettings);
+                window.draw(sprites.spriteBackgroundFrame);
+                window.draw(sprites.spriteButtonBack);
+                window.draw(sprites.spriteButtonSound);
+                break;
+            }
+
 
             case MenuState::About: {
                 window.draw(sprites.spriteBackgroundAbout);

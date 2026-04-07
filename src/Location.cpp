@@ -10,7 +10,7 @@ using namespace std;
         bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
         GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
         vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
-        GameSound& sound, Sprite& spriteButtonSound, bool& isMute) {
+        GameSound& sound, Sprite& spriteButtonSound, bool& isMute,Sprite& spriteButtonSettings) {
             if (!event->is<Event::MouseButtonPressed>()) {
                 return;
         }
@@ -48,11 +48,34 @@ using namespace std;
                         
             }
 
+            else if (spriteButtonSettings.getGlobalBounds().contains(mousePosLocationEffects)) {
+                sound.playButton();
+                menuStateOption = MenuState::Settings;
+            } 
+
             else if (spriteButtonAbout.getGlobalBounds().contains(mousePosLocationEffects)) {
                 sound.playButton();
                 menuStateOption = MenuState::About;
             } 
 
+            else if (spriteButtonExit.getGlobalBounds().contains(mousePosLocationEffects)) {
+                sound.playButton();
+                menuStateOption = MenuState::Exit;
+            }
+        } 
+                
+        else if (menuStateOption == MenuState::About) {
+            if (spriteButtonBack.getGlobalBounds().contains(mousePosLocationEffects)) {
+                sound.playButton();
+                menuStateOption = MenuState::Menu;
+            }
+        }
+        
+        else if (menuStateOption == MenuState::Settings) {
+            if (spriteButtonBack.getGlobalBounds().contains(mousePosLocationEffects)) {
+                sound.playButton();
+                menuStateOption = MenuState::Menu;
+            }
             else if (spriteButtonSound.getGlobalBounds().contains(mousePosLocationEffects)) {
                 sound.playButton();
                 if (!isMute) {
@@ -62,19 +85,6 @@ using namespace std;
                     sound.PlayMusic();
                     isMute = false;
                 }
-            } 
-            
-            else if (spriteButtonExit.getGlobalBounds().contains(mousePosLocationEffects)) {
-                sound.playButton();
-                menuStateOption = MenuState::Exit;
-            }
-        } 
-                
-
-        else if (menuStateOption == MenuState::About) {
-            if (spriteButtonBack.getGlobalBounds().contains(mousePosLocationEffects)) {
-                sound.playButton();
-                menuStateOption = MenuState::Menu;
             }
         }
                 

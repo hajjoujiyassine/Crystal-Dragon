@@ -15,6 +15,7 @@ using namespace std;
         enum class MenuState {
             Menu,
             Game,
+            Settings,
             About,
             Exit
         };
@@ -36,4 +37,4 @@ using namespace std;
             bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
             GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
             vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
-            GameSound& sound, Sprite& spriteButtonSound, bool& isMute);
+            GameSound& sound, Sprite& spriteButtonSound, bool& isMute,Sprite& spriteButtonSettings);

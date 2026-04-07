@@ -14,12 +14,14 @@ using namespace std;
 
                 Texture backgroundMenu;
                 Texture backgroundAbout;
+                Texture backgroundSettings;
                 Texture backgroundLoading;
                 Texture backgroundStart;
                 Texture backgroundGameOver;
                 Texture backgroundGameOverAnimation;
                 
                 Texture backgroundNom;
+                Texture backgroundFrame;
                 Texture backgroundHeath;
                 Texture backgroundDragon;
                 Texture backgroundDragonAnimation;
@@ -34,6 +36,8 @@ using namespace std;
                 Texture buttonAboutAnimation;
                 Texture buttonExit;
                 Texture buttonExitAnimation;
+                Texture buttonSettings;
+                Texture buttonSettingsAnimation;
 
                 Texture buttonBack;
                 Texture buttonBackAnimation;
