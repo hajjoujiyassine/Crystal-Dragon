@@ -35,7 +35,7 @@ public:
 
         // Position
     float playerX = 200.f;
-    float playerY = 520.f;
+    float playerY = 560.f;
 
         // Jump
     float Speed = 0.f;

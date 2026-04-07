@@ -43,12 +43,12 @@ using namespace std;
                 onGround = true;
 
                 if (isCurvature) {
-                    player.setPosition({playerX, playerY + 50});
+                    player.setPosition({playerX, playerY+50});
                     if (!isProtect) {
                         player.setTexture(playerCurvature);
                     }
                 } else if (isProtect) {
-                    player.setPosition({playerX, playerY + 50});
+                    player.setPosition({playerX, playerY+10});
                 } else {
                     player.setPosition({playerX, playerY});
                     if (!isProtect) {
@@ -67,12 +67,12 @@ using namespace std;
                     FloatRect bounds = obs.getLocalBounds();
                     float scale = desiredHeightFly / bounds.size.y;
                     
-                    obs.setPosition({1500.f, 350.f});
+                    obs.setPosition({1500.f, 400.f});
                     obs.setScale({scale, scale});
                     obstacleListFly.push_back(obs);
                 } else {
                     Sprite obs(obstacleRun[animation.currentObstacleRun]);
-                    obs.setPosition({1500.f, 570.f});
+                    obs.setPosition({1500.f, 600.f});
                     obs.setScale({0.18f, 0.2f});
                     obstacleListRun.push_back(obs);
                 }
