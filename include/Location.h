@@ -27,17 +27,10 @@ using namespace std;
             GameOver
         };
     
-    // Restart 
-
-        void restartGame(int& dead, int& score, float& velocityY, bool& onGround, bool& isDucking, bool& isProtect,
-            bool& duckPressed, bool& damagePressed, float& obstacleSpeed, GameAnimation& animation, Sprite& player,
-            float playerX, float playerY, vector<Sprite>& obstacleListRun, vector<Sprite>& obstacleListFly,
-            Clock& obstacleSpawnClock, Clock& scoreClock, const vector<Texture>& playerRun);
-
     // Location
 
-        void handleLocationClick(const optional<Event>& event, const RenderWindow& window, MenuState& menuStateOption,
-            GameState& gameStateOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonQuit,
+        void ChangeLocal(const optional<Event>& event, const RenderWindow& window, MenuState& MenuOption,
+            GameState& GameOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonQuit,
             Sprite& spriteButtonBack, Sprite& spriteButtonReplayGameOver, Sprite& spriteButtonBackGameOver,
             Clock& clockLoading, Clock& scoreClock, int& dead, int& score, float& velocityY, bool& onGround,
             bool& isDucking, bool& isProtect, bool& duckPressed, bool& damagePressed, float& obstacleSpeed,

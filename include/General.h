@@ -123,7 +123,7 @@ class GameApp : public Genirela {
                     window.close();
                 }
 
-                handleLocationClick(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
+                ChangeLocal(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
                     sprites.spriteButtonAbout, sprites.spriteButtonQuit, sprites.spriteButtonBack,
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,
                     dead, score, velocityY, onGround, isDucking, isProtect, duckPressed, damagePressed,
