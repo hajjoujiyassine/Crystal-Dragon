@@ -3,9 +3,8 @@
 using namespace sf;
 using namespace std;
 
-    // Reset Player
-
-        void GameAnimation::reset(Sprite& player, const vector<Texture>& playerRun) {
+        void GameAnimation::ResetPlayer(Sprite& player, const vector<Texture>& playerRun) {
+            
             currentPlayerRun = 0;
             currentPlayerJump = 0;
             currentObstacleFly = 0;
@@ -19,10 +18,9 @@ using namespace std;
             obstacleAnimClockFly.restart();
         }
 
-    
-    // Animation Player
 
-        void GameAnimation::updatePlayer(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, bool onGround, bool isDucking, bool isProtect) {
+        void GameAnimation::AnimationPlayerRun(Sprite& player, const vector<Texture>& playerRun, bool onGround, bool isDucking, bool isProtect) {
+            
             if (onGround && !isDucking && !isProtect &&
                 playerAnimClock.getElapsedTime().asSeconds() > 0.1f) {
                 currentPlayerRun++;
@@ -32,7 +30,11 @@ using namespace std;
                 player.setTexture(playerRun[currentPlayerRun]);
                 playerAnimClock.restart();
             }
+        }
 
+
+        void GameAnimation::AnimationPlayerJump(Sprite& player, const vector<Texture>& playerJump, bool onGround, bool isDucking, bool isProtect) {
+            
             if (!onGround && !isProtect &&
                 playerAnimClock.getElapsedTime().asSeconds() > 0.5f) {
                 currentPlayerJump++;
@@ -46,7 +48,7 @@ using namespace std;
 
     // Animation ObstacleFly
 
-        void GameAnimation::updateObstacleFly(vector<Sprite>& obstacleListFly, const vector<Texture>& obstacleFly) {
+        void GameAnimation::AnimationObstacleFly(vector<Sprite>& obstacleListFly, const vector<Texture>& obstacleFly) {
             if (obstacleAnimClockFly.getElapsedTime().asSeconds() > 0.1f) {
                 currentObstacleFly = (currentObstacleFly + 1) % obstacleFly.size();
 
@@ -64,7 +66,7 @@ using namespace std;
 
     // Animation ObstacleFly
 
-        void GameAnimation::updateObstacleRun(vector<Sprite>& obstacleListRun, const vector<Texture>& obstacleRun) {
+        void GameAnimation::AnimationObstacleRun(vector<Sprite>& obstacleListRun, const vector<Texture>& obstacleRun) {
             if (obstacleAnimClockRun.getElapsedTime().asSeconds() > 0.15f) {
                 currentObstacleRun++;
                 if (currentObstacleRun >= static_cast<int>(obstacleRun.size()))
@@ -80,7 +82,7 @@ using namespace std;
 
     // Situation Player
 
-void GameAnimation::updateProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, const Texture& playerCurvature, bool& isProtect, bool onGround, bool isDucking) {
+void GameAnimation::AnimationProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, const Texture& playerCurvature, bool& isProtect, bool onGround, bool isDucking) {
             if (isProtect && protectClock.getElapsedTime().asSeconds() >= .3f) {
                 isProtect = false;
 

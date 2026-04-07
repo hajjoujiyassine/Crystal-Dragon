@@ -105,11 +105,12 @@ class GameApp : public Genirela {
         void updateAnimation() {
             GameSprites& sprites = getSprites();
 
-            animation.updatePlayer(sprites.player, texture.playerRun, texture.playerJump, onGround, isDucking, isProtect);
-            animation.updateObstacleFly(sprites.obstacleListFly, texture.obstacleFly);
-            animation.updateObstacleRun(sprites.obstacleListRun, texture.obstacleRun);
+            animation.AnimationPlayerRun(sprites.player, texture.playerRun, onGround, isDucking, isProtect);
+            animation.AnimationPlayerJump(sprites.player, texture.playerJump, onGround, isDucking, isProtect);
+            animation.AnimationObstacleFly(sprites.obstacleListFly, texture.obstacleFly);
+            animation.AnimationObstacleRun(sprites.obstacleListRun, texture.obstacleRun);
             bool wasProtect = isProtect;
-            animation.updateProtect(sprites.player, texture.playerRun, texture.playerJump, texture.playerCurvature, isProtect, onGround, isDucking);
+            animation.AnimationProtect(sprites.player, texture.playerRun, texture.playerJump, texture.playerCurvature, isProtect, onGround, isDucking);
             if (wasProtect && !isProtect) {
                 damagePressed = false;
             }

@@ -37,7 +37,7 @@ using namespace std;
                 duckPressed = false;
                 damagePressed = false;
                         
-                animation.reset(player, playerRun);
+                animation.ResetPlayer(player, playerRun);
                 player.setPosition({playerX, playerY});
                 obstacleListRun.clear();
                 obstacleListFly.clear();
@@ -87,7 +87,7 @@ using namespace std;
                 duckPressed = false;
                 damagePressed = false;
                         
-                animation.reset(player, playerRun);
+                animation.ResetPlayer(player, playerRun);
                 player.setPosition({playerX, playerY});
                 obstacleListRun.clear();
                 obstacleListFly.clear();
