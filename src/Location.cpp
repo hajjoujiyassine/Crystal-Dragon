@@ -4,7 +4,7 @@ using namespace sf;
 using namespace std;
 
     void ChangeLocal(const optional<Event>& event, const RenderWindow& window, MenuState& menuStateOption,
-        GameState& gameStateOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonQuit,
+        GameState& gameStateOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonExit,
         Sprite& spriteButtonBack, Sprite& spriteButtonReplayGameOver, Sprite& spriteButtonBackGameOver,
         Clock& clockLoading, Clock& scoreClock, int& dead, int& score, float& velocityY, bool& onGround,
         bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
@@ -53,9 +53,9 @@ using namespace std;
                 menuStateOption = MenuState::About;
             } 
             
-            else if (spriteButtonQuit.getGlobalBounds().contains(mousePosLocationEffects)) {
+            else if (spriteButtonExit.getGlobalBounds().contains(mousePosLocationEffects)) {
                 sound.playButton();
-                menuStateOption = MenuState::Quit;
+                menuStateOption = MenuState::Exit;
             }
         } 
                 

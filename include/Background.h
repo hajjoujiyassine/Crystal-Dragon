@@ -31,8 +31,8 @@ using namespace std;
                 Texture buttonStartAnimation;
                 Texture buttonAbout;
                 Texture buttonAboutAnimation;
-                Texture buttonQuit;
-                Texture buttonQuitAnimation;
+                Texture buttonExit;
+                Texture buttonExitAnimation;
 
                 Texture buttonBack;
                 Texture buttonBackAnimation;

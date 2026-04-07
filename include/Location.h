@@ -16,7 +16,7 @@ using namespace std;
             Menu,
             Game,
             About,
-            Quit
+            Exit
         };
 
     // game
@@ -30,7 +30,7 @@ using namespace std;
     // Location
 
         void ChangeLocal(const optional<Event>& event, const RenderWindow& window, MenuState& MenuOption,
-            GameState& GameOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonQuit,
+            GameState& GameOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonExit,
             Sprite& spriteButtonBack, Sprite& spriteButtonReplayGameOver, Sprite& spriteButtonBackGameOver,
             Clock& clockLoading, Clock& scoreClock, int& dead, int& score, float& velocityY, bool& onGround,
             bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,

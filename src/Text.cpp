@@ -31,5 +31,8 @@ using namespace sf;
         scoreResult1.setFillColor(Color(135, 206, 235));
         scoreResult2.setFillColor(Color(135, 206, 235));
 
+        demo.setString("Demo\n");
+        version.setString("Version 1.0.0\n");
+
         return true;
     }

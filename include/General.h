@@ -78,7 +78,7 @@ public:
             }
 
             sprites.emplace(texture, window, playerX, playerY);
-            viewEffects = createDisplayView(window);
+            viewEffects = CreateDisplayView(window);
             return true;
         }
 
@@ -95,7 +95,7 @@ class GameApp : public Genirela {
         }
 
         void updateView(RenderWindow& window) {
-            updateDisplayView(viewEffects, window, shakeTime);
+            DisplayView(viewEffects, window, shakeTime);
         }
 
         void updateHover(RenderWindow& window) {
@@ -125,7 +125,7 @@ class GameApp : public Genirela {
                 }
 
                 ChangeLocal(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
-                    sprites.spriteButtonAbout, sprites.spriteButtonQuit, sprites.spriteButtonBack,
+                    sprites.spriteButtonAbout, sprites.spriteButtonExit, sprites.spriteButtonBack,
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,
                     dead, score, velocityY, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
@@ -144,7 +144,7 @@ class GameApp : public Genirela {
         }
 
         void render(RenderWindow& window) {
-            displayWindow(window, viewEffects, menuStateOption, gameStateOption, text, getSprites(),
+            Display(window, viewEffects, menuStateOption, gameStateOption, text, getSprites(),
                 clockLoding, scoreClock, score, highScore, dead, sound);
         }
 };

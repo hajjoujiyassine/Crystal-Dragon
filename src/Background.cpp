@@ -39,8 +39,8 @@ bool GameBackground::Download() {
                 DownloadImage(buttonStartAnimation, "image/Button/ButtonStartAnimation.png") &&
                 DownloadImage(buttonAbout, "image/Button/ButtonAbout.png") &&
                 DownloadImage(buttonAboutAnimation, "image/Button/ButtonAboutAnimation.png") &&
-                DownloadImage(buttonQuit, "image/Button/ButtonQuit.png") &&
-                DownloadImage(buttonQuitAnimation, "image/Button/ButtonQuitAnimation.png") &&
+                DownloadImage(buttonExit, "image/Button/ButtonExit.png") &&
+                DownloadImage(buttonExitAnimation, "image/Button/ButtonExitAnimation.png") &&
                 
                 DownloadImage(buttonBack, "image/Button/ButtonBack.png") &&
                 DownloadImage(buttonBackAnimation, "image/Button/ButtonBackAnimation.png") &&

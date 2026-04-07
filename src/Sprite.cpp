@@ -16,20 +16,20 @@ using namespace std;
         spriteBackgroundHeath1(texture.backgroundHeath),
         spriteBackgroundHeath2(texture.backgroundHeath),
         spriteBackgroundHeath3(texture.backgroundHeath),
-        spriteBackgroundCadreHealt(texture.backgroundFrameHealt),
-        spriteBackgroundCadreScore(texture.backgroundFrameScore),
+        spriteBackgroundFrameHeath(texture.backgroundFrameHealt),
+        spriteBackgroundFrameScore(texture.backgroundFrameScore),
         spriteBackgroundDragone(texture.backgroundDragon),
         
         spriteButtonStart(texture.buttonStart),
         spriteButtonAbout(texture.buttonAbout),
-        spriteButtonQuit(texture.buttonQuit),
+        spriteButtonExit(texture.buttonExit),
         spriteButtonBack(texture.buttonBack),
         spriteButtonReplayGameOver(texture.buttonReplayGameOver),
         spriteButtonBackGameOver(texture.buttonBackGameOver),
         
         spriteButtonStartAnimation(texture.buttonStartAnimation),
         spriteButtonAboutAnimation(texture.buttonAboutAnimation),
-        spriteButtonQuitAnimation(texture.buttonQuitAnimation),
+        spriteButtonExitAnimation(texture.buttonExitAnimation),
         spriteButtonBackAnimation(texture.buttonBackAnimation),
         spriteButtonReplayGameOverAnimation(texture.buttonReplayGameOverAnimation),
         spriteButtonBackGameOverAnimation(texture.buttonBackGameOverAnimation) {
@@ -54,8 +54,8 @@ using namespace std;
             spriteBackgroundHeath2.setPosition({1175.f, 55.f});
             spriteBackgroundHeath1.setPosition({1075.f, 55.f});
             spriteBackgroundHeath3.setPosition({1275.f, 55.f});
-            spriteBackgroundCadreHealt.setPosition({900.f, 0.f});
-            spriteBackgroundCadreScore.setPosition({10.f, 0.f});
+            spriteBackgroundFrameHeath.setPosition({900.f, 0.f});
+            spriteBackgroundFrameScore.setPosition({10.f, 0.f});
             spriteBackgroundDragone.setPosition({1120.f, 0.f});
 
             // Scale
@@ -64,15 +64,15 @@ using namespace std;
             spriteBackgroundHeath1.setScale({0.04f, 0.04f});
             spriteBackgroundHeath2.setScale({0.04f, 0.04f});
             spriteBackgroundHeath3.setScale({0.04f, 0.04f});
-            spriteBackgroundCadreHealt.setScale({.4f, .45f});
-            spriteBackgroundCadreScore.setScale({.35f, .4f});
+            spriteBackgroundFrameHeath.setScale({.4f, .45f});
+            spriteBackgroundFrameScore.setScale({.35f, .4f});
             spriteBackgroundDragone.setScale({0.4f, 0.4f});
 
         // Button
 
             spriteButtonStart.setPosition({550.f, 420.f});
             spriteButtonAbout.setPosition({550.f, 550.f});
-            spriteButtonQuit.setPosition({550.f, 670.f});
+            spriteButtonExit.setPosition({550.f, 670.f});
             spriteButtonBack.setPosition({400.f, 700.f});
             spriteButtonReplayGameOver.setPosition({200.f, 630.f});
             spriteButtonBackGameOver.setPosition({200.f, 750.f});
@@ -102,12 +102,12 @@ using namespace std;
                 spriteButtonAbout.setTexture(texture.buttonAbout);
             }
 
-            if (spriteButtonQuit.getGlobalBounds().contains(mousePos)) {
-                spriteButtonQuit.setScale({0.31f, 0.31f});
-                spriteButtonQuit.setTexture(texture.buttonQuitAnimation);
+            if (spriteButtonExit.getGlobalBounds().contains(mousePos)) {
+                spriteButtonExit.setScale({0.31f, 0.31f});
+                spriteButtonExit.setTexture(texture.buttonExitAnimation);
             } else {
-                spriteButtonQuit.setScale({0.3f, 0.3f});
-                spriteButtonQuit.setTexture(texture.buttonQuit);
+                spriteButtonExit.setScale({0.3f, 0.3f});
+                spriteButtonExit.setTexture(texture.buttonExit);
             }
         }
 

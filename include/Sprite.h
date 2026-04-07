@@ -34,23 +34,25 @@ using namespace std;
                 Sprite spriteBackgroundHeath1;
                 Sprite spriteBackgroundHeath2;
                 Sprite spriteBackgroundHeath3;
-                Sprite spriteBackgroundCadreHealt;
-                Sprite spriteBackgroundCadreScore;
+                Sprite spriteBackgroundFrameHeath;
+                Sprite spriteBackgroundFrameScore;
                 Sprite spriteBackgroundDragone;
 
             // Button
 
                 Sprite spriteButtonStart;
                 Sprite spriteButtonAbout;
-                Sprite spriteButtonQuit;
+                Sprite spriteButtonExit;
                 Sprite spriteButtonBack;
+
                 Sprite spriteButtonReplayGameOver;
                 Sprite spriteButtonBackGameOver;
 
                 Sprite spriteButtonStartAnimation;
                 Sprite spriteButtonAboutAnimation;
-                Sprite spriteButtonQuitAnimation;
+                Sprite spriteButtonExitAnimation;
                 Sprite spriteButtonBackAnimation;
+
                 Sprite spriteButtonReplayGameOverAnimation;
                 Sprite spriteButtonBackGameOverAnimation;
 
