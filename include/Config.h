@@ -54,6 +54,7 @@ public:
     int dead = 0;
     int score = 0;
     int highScore = 0;
+    bool isMute = false;
 
         // Effect
     float shakeTime = 0.f;
@@ -90,7 +91,7 @@ class GameApp : public Config {
         }
 
         void Hover(RenderWindow& window) {
-            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption);
+            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption, isMute);
         }
 
         void Animation() {
@@ -115,7 +116,6 @@ class GameApp : public Config {
                 if (event->is<Event::Closed>()) {
                     window.close();
                 }
-
                 ChangeLocal(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
                     sprites.spriteButtonAbout, sprites.spriteButtonExit, sprites.spriteButtonBack,
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,

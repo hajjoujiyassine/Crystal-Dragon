@@ -45,6 +45,8 @@ using namespace std;
                 Sprite spriteButtonAbout;
                 Sprite spriteButtonExit;
                 Sprite spriteButtonBack;
+                Sprite spriteButtonSound;
+                Sprite spriteButtonMute;
 
                 Sprite spriteButtonReplayGameOver;
                 Sprite spriteButtonBackGameOver;
@@ -62,7 +64,7 @@ using namespace std;
                 GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
 
             // Hover 
-                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption);
+                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption, bool& isMute);
 
         private:
 

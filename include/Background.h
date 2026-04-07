@@ -37,6 +37,9 @@ using namespace std;
 
                 Texture buttonBack;
                 Texture buttonBackAnimation;
+
+                Texture buttonSound;
+                Texture buttonMute;
                 
                 Texture buttonReplayGameOver;
                 Texture buttonReplayGameOverAnimation;

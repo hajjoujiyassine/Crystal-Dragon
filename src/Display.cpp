@@ -37,6 +37,7 @@ using namespace std;
                 window.draw(sprites.spriteButtonStart);
                 window.draw(sprites.spriteButtonAbout);
                 window.draw(sprites.spriteButtonExit);
+                window.draw(sprites.spriteButtonSound);
 
                 window.draw(sprites.spriteBackgroundDragone);
                 window.draw(sprites.spriteBackgroundNom);

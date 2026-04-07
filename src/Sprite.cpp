@@ -24,6 +24,8 @@ using namespace std;
         spriteButtonStart(texture.buttonStart),
         spriteButtonAbout(texture.buttonAbout),
         spriteButtonExit(texture.buttonExit),
+        spriteButtonSound(texture.buttonSound),
+        spriteButtonMute(texture.buttonMute),
         spriteButtonBack(texture.buttonBack),
         spriteButtonReplayGameOver(texture.buttonReplayGameOver),
         spriteButtonBackGameOver(texture.buttonBackGameOver),
@@ -75,13 +77,21 @@ using namespace std;
             spriteButtonStart.setPosition({550.f, 420.f});
             spriteButtonAbout.setPosition({550.f, 550.f});
             spriteButtonExit.setPosition({550.f, 670.f});
-            spriteButtonBack.setPosition({400.f, 700.f});
+            spriteButtonBack.setPosition({500.f, 750.f});
+
+            spriteButtonSound.setPosition({20.f, 20.f});
+            spriteButtonMute.setPosition({20.f, 20.f});
+
             spriteButtonReplayGameOver.setPosition({200.f, 630.f});
             spriteButtonBackGameOver.setPosition({200.f, 750.f});
     }
 
-    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption) {
+    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute) {
+        
+        static bool wasPressed = false;
+        bool isPressed = Mouse::isButtonPressed(Mouse::Button::Left);
         Vector2f mousePos = (Vector2f)Mouse::getPosition(window);
+       
 
         if (MenuOption == MenuState::Menu) {
 
@@ -111,6 +121,29 @@ using namespace std;
                 spriteButtonExit.setScale({0.3f, 0.3f});
                 spriteButtonExit.setTexture(texture.buttonExit);
             }
+    
+
+            if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
+                spriteButtonSound.setScale({0.31f, 0.31f});
+            } else {
+                spriteButtonSound.setScale({0.3f, 0.3f});
+            }
+
+            if (isPressed && !wasPressed) {
+                if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
+                    isMute = !isMute;
+                        
+                        if (isMute) {
+                            spriteButtonSound.setTexture(texture.buttonMute, true);
+                        } else {
+                            spriteButtonSound.setTexture(texture.buttonSound, true);
+                        }
+                }
+            }
+
+            wasPressed = isPressed;
+            
+
         }
 
         if (MenuOption == MenuState::Game && GameOption == GameState::GameOver) {
@@ -133,10 +166,10 @@ using namespace std;
         if (MenuOption == MenuState::About) {
 
             if (spriteButtonBack.getGlobalBounds().contains(mousePos)) {
-                spriteButtonBack.setScale({0.46f, 0.46f});
+                spriteButtonBack.setScale({0.36f, 0.36f});
                 spriteButtonBack.setTexture(texture.buttonBackAnimation);
             } else {
-                spriteButtonBack.setScale({0.45f, 0.45f});
+                spriteButtonBack.setScale({0.35f, 0.35f});
                 spriteButtonBack.setTexture(texture.buttonBack);
             }
         }
