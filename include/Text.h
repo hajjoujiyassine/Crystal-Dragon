@@ -15,9 +15,15 @@ using namespace sf;
             Text highScoreText;
             Text scoreResult1;
             Text scoreResult2;
+           
             Text loadingText;
+            
             Text demo;
             Text version;
+
+            Text Music;
+            Text Sound;
+
 
             GameText();
             bool Download();

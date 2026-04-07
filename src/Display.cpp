@@ -130,6 +130,8 @@ using namespace std;
                 window.draw(sprites.spriteBackgroundFrame);
                 window.draw(sprites.spriteButtonBack);
                 window.draw(sprites.spriteButtonSound);
+                window.draw(text.Music);
+                window.draw(text.Sound);
                 break;
             }
 
