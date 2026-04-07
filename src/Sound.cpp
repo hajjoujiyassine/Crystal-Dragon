@@ -8,21 +8,30 @@
             music.play();
 
         if (!musicCurvature.openFromFile("sound/Curvature.wav")) return false;
-            musicCurvature.setVolume(80.f);
+            musicCurvature.setVolume(60.f);
 
         if (!musicJump.openFromFile("sound/Jump.wav")) return false;
-            musicJump.setVolume(80.f);
+            musicJump.setVolume(60.f);
 
         if (!musicButton.openFromFile("sound/Button.wav"))  return false;
-            musicButton.setVolume(100.f);
+            musicButton.setVolume(60.f);
 
         if (!musicDragon.openFromFile("sound/Dragon.wav"))return false;
-            musicDragon.setVolume(100.f);
+            musicDragon.setVolume(80.f);
 
         if (!musicDamage.openFromFile("sound/Damage.wav"))return false;
-            musicDamage.setVolume(80.f);
+            musicDamage.setVolume(60.f);
 
         return true;
+    }
+
+    
+    void GameSound::PlayMusic() {
+        music.play();
+    }
+
+    void GameSound::StopMusic() {
+        music.stop();
     }
 
     void GameSound::playCurvature() {

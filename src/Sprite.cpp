@@ -55,11 +55,11 @@ using namespace std;
             // Position
 
             spriteBackgroundNom.setPosition({350.f, 30.f});
-            spriteBackgroundHeath2.setPosition({1175.f, 55.f});
-            spriteBackgroundHeath1.setPosition({1075.f, 55.f});
-            spriteBackgroundHeath3.setPosition({1275.f, 55.f});
-            spriteBackgroundFrameHeath.setPosition({900.f, 0.f});
-            spriteBackgroundFrameScore.setPosition({10.f, 0.f});
+            spriteBackgroundHeath2.setPosition({1175.f, 45.f});
+            spriteBackgroundHeath1.setPosition({1075.f, 45.f});
+            spriteBackgroundHeath3.setPosition({1275.f, 45.f});
+            spriteBackgroundFrameHeath.setPosition({950.f, 0.f});
+            spriteBackgroundFrameScore.setPosition({50.f, 0.f});
             spriteBackgroundDragone.setPosition({1120.f, 0.f});
 
             // Scale
@@ -68,8 +68,8 @@ using namespace std;
             spriteBackgroundHeath1.setScale({0.04f, 0.04f});
             spriteBackgroundHeath2.setScale({0.04f, 0.04f});
             spriteBackgroundHeath3.setScale({0.04f, 0.04f});
-            spriteBackgroundFrameHeath.setScale({.4f, .45f});
-            spriteBackgroundFrameScore.setScale({.35f, .4f});
+            spriteBackgroundFrameHeath.setScale({.35f, .4f});
+            spriteBackgroundFrameScore.setScale({.35f, .3f});
             spriteBackgroundDragone.setScale({0.4f, 0.4f});
 
         // Button
@@ -80,6 +80,7 @@ using namespace std;
             spriteButtonBack.setPosition({500.f, 750.f});
 
             spriteButtonSound.setPosition({20.f, 20.f});
+            spriteButtonSound.setScale({0.2f, 0.2f});
             spriteButtonMute.setPosition({20.f, 20.f});
 
             spriteButtonReplayGameOver.setPosition({200.f, 630.f});
@@ -88,8 +89,6 @@ using namespace std;
 
     void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute) {
         
-        static bool wasPressed = false;
-        bool isPressed = Mouse::isButtonPressed(Mouse::Button::Left);
         Vector2f mousePos = (Vector2f)Mouse::getPosition(window);
        
 
@@ -123,25 +122,17 @@ using namespace std;
             }
     
 
-            if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
-                spriteButtonSound.setScale({0.31f, 0.31f});
+            if (isMute) {
+                spriteButtonSound.setTexture(texture.buttonMute, true);
             } else {
-                spriteButtonSound.setScale({0.3f, 0.3f});
+                spriteButtonSound.setTexture(texture.buttonSound, true);
             }
 
-            if (isPressed && !wasPressed) {
-                if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
-                    isMute = !isMute;
-                        
-                        if (isMute) {
-                            spriteButtonSound.setTexture(texture.buttonMute, true);
-                        } else {
-                            spriteButtonSound.setTexture(texture.buttonSound, true);
-                        }
-                }
+            if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
+                spriteButtonSound.setScale({0.21f, 0.21f});
+            } else {
+                spriteButtonSound.setScale({0.2f, 0.2f});
             }
-
-            wasPressed = isPressed;
             
 
         }

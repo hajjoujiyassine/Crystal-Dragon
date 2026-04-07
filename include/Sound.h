@@ -19,6 +19,8 @@ class GameSound {
         bool Download();
         
             // Use Sounds
+        void StopMusic();
+        void PlayMusic();
         void playCurvature();
         void playJump();
         void playButton();

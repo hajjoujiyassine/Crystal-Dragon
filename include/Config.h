@@ -121,7 +121,7 @@ class GameApp : public Config {
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,
                     dead, score, Speed, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
-                    sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound);
+                    sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound, sprites.spriteButtonSound, isMute);
             }
         }
 
