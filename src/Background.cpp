@@ -23,6 +23,7 @@ bool GameBackground::Download() {
                 DownloadImage(backgroundNom, "image/Logo/Nom.png") &&
                 DownloadImage(backgroundMenu, "image/Background/BackgroundMenu.png") &&
                 DownloadImage(backgroundAbout, "image/Background/BackgroundAbout.png") &&
+                DownloadImage(backgroundLoading, "image/Background/backgroundLoading.png") &&
                 DownloadImage(backgroundStart, "image/Background/BackgroundGame.png") &&
                 DownloadImage(backgroundGameOver, "image/Background/BackgroundGameOver.png") &&
                 DownloadImage(backgroundGameOverAnimation, "image/Background/BackgroundGameOverAnimation.png") &&

@@ -8,6 +8,7 @@ using namespace std;
         : player(texture.playerRun[0]),
 
         spriteBackgroundMenu(texture.backgroundMenu),
+        spriteBackgroundLoading(texture.backgroundLoading),
         spriteBackgroundAbout(texture.backgroundAbout),
         spriteBackgroundStart(texture.backgroundStart),
         spriteBackgroundGameOver(texture.backgroundGameOver),
@@ -42,6 +43,7 @@ using namespace std;
         // Background
 
             SpriteBackground(spriteBackgroundMenu, texture.backgroundMenu, window);
+            SpriteBackground(spriteBackgroundLoading, texture.backgroundLoading, window);
             SpriteBackground(spriteBackgroundAbout, texture.backgroundAbout, window);
             SpriteBackground(spriteBackgroundStart, texture.backgroundStart, window);
             SpriteBackground(spriteBackgroundGameOver, texture.backgroundGameOver, window);

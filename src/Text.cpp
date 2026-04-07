@@ -20,7 +20,7 @@ using namespace sf;
 
         demo.setPosition({20, 850});
         version.setPosition({1300, 850});
-        loadingText.setPosition({600, 450});
+        loadingText.setPosition({70, 730});
         scoreText.setPosition({190.f, 185.f});
         highScoreText.setPosition({140.f, 55.f});
         scoreResult1.setPosition({1150.f, 330.f});

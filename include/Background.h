@@ -14,6 +14,7 @@ using namespace std;
 
                 Texture backgroundMenu;
                 Texture backgroundAbout;
+                Texture backgroundLoading;
                 Texture backgroundStart;
                 Texture backgroundGameOver;
                 Texture backgroundGameOverAnimation;

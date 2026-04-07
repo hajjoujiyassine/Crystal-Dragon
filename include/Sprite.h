@@ -24,6 +24,7 @@ using namespace std;
             // Background 
 
                 Sprite spriteBackgroundMenu;
+                Sprite spriteBackgroundLoading;
                 Sprite spriteBackgroundAbout;
                 Sprite spriteBackgroundStart;
                 Sprite spriteBackgroundGameOver;

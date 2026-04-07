@@ -65,7 +65,7 @@ using namespace std;
                             text.loadingText.setString("Loading...");
                         }
 
-                        window.draw(sprites.spriteBackgroundMenu);
+                        window.draw(sprites.spriteBackgroundLoading);
                         window.draw(text.loadingText);
 
                         if (loadingTime > 3.f) {
