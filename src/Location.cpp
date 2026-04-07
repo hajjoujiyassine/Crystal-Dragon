@@ -7,7 +7,7 @@ using namespace std;
         GameState& gameStateOption, Sprite& spriteButtonStart, Sprite& spriteButtonAbout, Sprite& spriteButtonQuit,
         Sprite& spriteButtonBack, Sprite& spriteButtonReplayGameOver, Sprite& spriteButtonBackGameOver,
         Clock& clockLoading, Clock& scoreClock, int& dead, int& score, float& velocityY, bool& onGround,
-        bool& isDucking, bool& isProtect, bool& duckPressed, bool& damagePressed, float& obstacleSpeed,
+        bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
         GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
         vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
         GameSound& sound) {
@@ -32,9 +32,9 @@ using namespace std;
                 obstacleSpeed = 7.f;
                 
                 onGround = true;
-                isDucking = false;
+                isCurvature = false;
                 isProtect = false;
-                duckPressed = false;
+                curvaturePressed = false;
                 damagePressed = false;
                         
                 animation.ResetPlayer(player, playerRun);
@@ -82,9 +82,9 @@ using namespace std;
                 obstacleSpeed = 7.f;
                 
                 onGround = true;
-                isDucking = false;
+                isCurvature = false;
                 isProtect = false;
-                duckPressed = false;
+                curvaturePressed = false;
                 damagePressed = false;
                         
                 animation.ResetPlayer(player, playerRun);

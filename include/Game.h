@@ -11,9 +11,9 @@ using namespace sf;
 using namespace std;
 
     void handleGameLogic(MenuState menuStateOption, GameState& gameStateOption, Sprite& player, float playerX, float playerY,
-        float& velocityY, float gravity, float jumpForce, bool& onGround, bool& isDucking, bool& isProtect,
+        float& velocityY, float gravity, float jumpForce, bool& onGround, bool& isCurvature, bool& isProtect,
         float& obstacleSpeed, int& dead, int& score, int& highScore, Clock& obstacleSpawnClock, Clock& scoreClock,
         GameAnimation& animation, vector<Sprite>& obstacleListRun, vector<Sprite>& obstacleListFly,
         const vector<Texture>& playerRun, const vector<Texture>& playerJump, const vector<Texture>& obstacleRun,
         const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture& playerCurvature, float& shakeTime,
-        bool& duckPressed, bool& damagePressed, GameSound& sound);
+        bool& curvaturePressed, bool& damagePressed, GameSound& sound);

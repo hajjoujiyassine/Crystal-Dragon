@@ -4,12 +4,12 @@ using namespace sf;
 using namespace std;
 
     void handleGameLogic(MenuState menuStateOption, GameState& gameStateOption, Sprite& player, float playerX, float playerY,
-        float& velocityY, float gravity, float jumpForce, bool& onGround, bool& isDucking, bool& isProtect,
+        float& velocityY, float gravity, float jumpForce, bool& onGround, bool& isCurvature, bool& isProtect,
         float& obstacleSpeed, int& dead, int& score, int& highScore, Clock& obstacleSpawnClock, Clock& scoreClock,
         GameAnimation& animation, vector<Sprite>& obstacleListRun, vector<Sprite>& obstacleListFly,
         const vector<Texture>& playerRun, const vector<Texture>& playerJump, const vector<Texture>& obstacleRun,
-const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture& playerCurvature, float& shakeTime,
-        bool& duckPressed, bool& damagePressed, GameSound& sound) {
+        const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture& playerCurvature, float& shakeTime,
+        bool& curvaturePressed, bool& damagePressed, GameSound& sound) {
         
             if (menuStateOption != MenuState::Game || gameStateOption != GameState::Playing) {
                 return ;
@@ -17,7 +17,7 @@ const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture&
 
         // Mouvement Player
 
-            if (Keyboard::isKeyPressed(Keyboard::Key::Up) && onGround && !isDucking) {
+            if (Keyboard::isKeyPressed(Keyboard::Key::Up) && onGround && !isCurvature) {
                 velocityY = jumpForce;
                 shakeTime = 0.1f;
                 onGround = false;
@@ -25,14 +25,14 @@ const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture&
             }
 
             if (Keyboard::isKeyPressed(Keyboard::Key::Down) && onGround) {
-                isDucking = true;
-                if (!duckPressed) {
-                    sound.playDuck();
-                    duckPressed = true;
+                isCurvature = true;
+                if (!curvaturePressed) {
+                    sound.playCurvature();
+                    curvaturePressed = true;
                 }
             } else {
-                isDucking = false;
-                duckPressed = false;
+                isCurvature = false;
+                curvaturePressed = false;
             }
         
         // Logique game
@@ -46,7 +46,7 @@ const vector<Texture>& obstacleFly, const Texture& playerProtect, const Texture&
                 velocityY = 0.f;
                 onGround = true;
 
-                if (isDucking) {
+                if (isCurvature) {
                     player.setPosition({playerX, playerY + 50});
                     if (!isProtect) {
             player.setTexture(playerCurvature);

@@ -5,31 +5,30 @@
 using namespace sf;
 
 class GameSound {
-public:
-    
-    Music music;
-    Music musicDuck;
-    Music musicJump;
-    Music musicButton;
-    Music musicDragon;
-    Music musicDamage;
-    
-    bool dragonPlayed = false;
+    public:
 
-    bool load();
+            // Sounds
+        Music music;
+        Music musicCurvature;
+        Music musicJump;
+        Music musicButton;
+        Music musicDragon;
+        Music musicDamage;
+        
+            // Download Sounds
+        bool Download();
+        
+            // Use Sounds
+        void playCurvature();
+        void playJump();
+        void playButton();
+        void playDragon();
+        void playDamage();
+        void pauseJump();
 
-    void playDuck();
+        bool dragonPlayed = false;
 
-    void playJump();
-    
-    void playButton();
-    
-    void playDragon();
-    
-    void playDamage();
-    
-    void pauseJump();
-
-private:
-    static void replay(Music& track);
+    private:
+            // Display Sounds
+        static void DisplaySound(Music& music);
 };

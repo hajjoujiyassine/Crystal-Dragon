@@ -3,27 +3,22 @@
 #include <SFML/Graphics.hpp>
 
 using namespace sf;
-
     class GameText {
         public:
-        
-            // font
-
-                Font fontBernhc;
-                Font fontGeorgia;
             
-            //Text
+                // fonts
+            Font fontBernhc;
+            Font fontGeorgia;
+                
+                //Texts
+            Text scoreText;
+            Text highScoreText;
+            Text scoreResult1;
+            Text scoreResult2;
+            Text loadingText;
+            Text demo;
+            Text version;
 
-                Text scoreText;
-                Text highScoreText;
-                Text scoreResult1;
-                Text scoreResult2;
-                Text loadingText;
-                Text demo;
-                Text version;
-            
-            // constructor 
-
-                GameText();
-                bool load();
+            GameText();
+            bool Download();
     };

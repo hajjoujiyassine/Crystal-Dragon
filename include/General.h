@@ -47,9 +47,9 @@ public:
         float gravity = .3f;
         float jumpForce = -13.5f;
         bool onGround = true;
-        bool isDucking = false;
+        bool isCurvature = false;
         bool isProtect = false;
-        bool duckPressed = false;
+        bool curvaturePressed = false;
         bool damagePressed = false;
 
     // Game
@@ -66,14 +66,14 @@ public:
 
     // window 
     
-        bool load(RenderWindow& window) {
+        bool Download(RenderWindow& window) {
             if (!texture.Download()) return false;
 
-            if (!text.load()) {
+            if (!text.Download()) {
                 return false;
             }
 
-            if (!sound.load()) {
+            if (!sound.Download()) {
                 return false;
             }
 
@@ -91,7 +91,7 @@ class GameApp : public Genirela {
     public:
         
         bool initialize(RenderWindow& window) {
-            return load(window);
+            return Download(window);
         }
 
         void updateView(RenderWindow& window) {
@@ -105,12 +105,12 @@ class GameApp : public Genirela {
         void updateAnimation() {
             GameSprites& sprites = getSprites();
 
-            animation.AnimationPlayerRun(sprites.player, texture.playerRun, onGround, isDucking, isProtect);
-            animation.AnimationPlayerJump(sprites.player, texture.playerJump, onGround, isDucking, isProtect);
+            animation.AnimationPlayerRun(sprites.player, texture.playerRun, onGround, isCurvature, isProtect);
+            animation.AnimationPlayerJump(sprites.player, texture.playerJump, onGround, isCurvature, isProtect);
             animation.AnimationObstacleFly(sprites.obstacleListFly, texture.obstacleFly);
             animation.AnimationObstacleRun(sprites.obstacleListRun, texture.obstacleRun);
             bool wasProtect = isProtect;
-            animation.AnimationProtect(sprites.player, texture.playerRun, texture.playerJump, texture.playerCurvature, isProtect, onGround, isDucking);
+            animation.AnimationProtect(sprites.player, texture.playerRun, texture.playerJump, texture.playerCurvature, isProtect, onGround, isCurvature);
             if (wasProtect && !isProtect) {
                 damagePressed = false;
             }
@@ -127,7 +127,7 @@ class GameApp : public Genirela {
                 ChangeLocal(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
                     sprites.spriteButtonAbout, sprites.spriteButtonQuit, sprites.spriteButtonBack,
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,
-                    dead, score, velocityY, onGround, isDucking, isProtect, duckPressed, damagePressed,
+                    dead, score, velocityY, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
                     sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound);
             }
@@ -137,10 +137,10 @@ class GameApp : public Genirela {
             GameSprites& sprites = getSprites();
 
             handleGameLogic(menuStateOption, gameStateOption, sprites.player, playerX, playerY, velocityY, gravity,
-                jumpForce, onGround, isDucking, isProtect, obstacleSpeed, dead, score, highScore,
+                jumpForce, onGround, isCurvature, isProtect, obstacleSpeed, dead, score, highScore,
                 obstacleSpawnClock, scoreClock, animation, sprites.obstacleListRun, sprites.obstacleListFly,
                 texture.playerRun, texture.playerJump, texture.obstacleRun, texture.obstacleFly,
-                texture.playerProtect, texture.playerCurvature, shakeTime, duckPressed, damagePressed, sound);
+                texture.playerProtect, texture.playerCurvature, shakeTime, curvaturePressed, damagePressed, sound);
         }
 
         void render(RenderWindow& window) {

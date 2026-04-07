@@ -11,7 +11,7 @@ bool GameBackground::Download() {
                 DownloadImages(playerRun, "image/Sprite/Player/Run") &&
                 DownloadImages(playerJump, "image/Sprite/Player/Jump") &&
                 DownloadImage(playerProtect, "image/Sprite/Player/Protect.png") &&
-                DownloadImage(playerCurvature, "image/Sprite/Player/Duck.png") &&
+                DownloadImage(playerCurvature, "image/Sprite/Player/Curvature.png") &&
 
             // Obstacle
 
