@@ -14,6 +14,7 @@ class GameSound {
         Music musicButton;
         Music musicDragon;
         Music musicDamage;
+        Music musicHover;
         
             // Download Sounds
         bool Download();
@@ -27,6 +28,7 @@ class GameSound {
         void playDragon();
         void playDamage();
         void pauseJump();
+        void playHover();
 
         bool dragonPlayed = false;
 

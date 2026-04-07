@@ -64,9 +64,17 @@ using namespace std;
                 GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
 
             // Hover 
-                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption, bool& isMute);
+                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption, bool& isMute,GameSound& hover);
 
         private:
+            // Track hover transitions so sound only plays on enter.
+                bool wasHoverStart = false;
+                bool wasHoverAbout = false;
+                bool wasHoverExit = false;
+                bool wasHoverSound = false;
+                bool wasHoverReplay = false;
+                bool wasHoverBackGameOver = false;
+                bool wasHoverBack = false;
 
             // Full Background
                 static void SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window);

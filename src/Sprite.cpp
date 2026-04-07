@@ -79,22 +79,44 @@ using namespace std;
             spriteButtonExit.setPosition({550.f, 670.f});
             spriteButtonBack.setPosition({500.f, 750.f});
 
-            spriteButtonSound.setPosition({20.f, 20.f});
-            spriteButtonSound.setScale({0.2f, 0.2f});
+            spriteButtonSound.setPosition({50.f, 50.f});
+            spriteButtonSound.setScale({0.4, 0.4f});
             spriteButtonMute.setPosition({20.f, 20.f});
 
             spriteButtonReplayGameOver.setPosition({200.f, 630.f});
             spriteButtonBackGameOver.setPosition({200.f, 750.f});
     }
 
-    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute) {
+    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute,GameSound &Hover) {
         
         Vector2f mousePos = (Vector2f)Mouse::getPosition(window);
        
 
         if (MenuOption == MenuState::Menu) {
+            bool isHoverStart = spriteButtonStart.getGlobalBounds().contains(mousePos);
+            
+            if (isHoverStart && !wasHoverStart) {
+                Hover.playHover();
+            }
+            bool isHoverAbout = spriteButtonAbout.getGlobalBounds().contains(mousePos);
+            if (isHoverAbout && !wasHoverAbout) {
+                Hover.playHover();
+            }
 
-            if (spriteButtonStart.getGlobalBounds().contains(mousePos)){
+            bool isHoverExit = spriteButtonExit.getGlobalBounds().contains(mousePos);
+            if (isHoverExit && !wasHoverExit) {
+                Hover.playHover();
+            }
+            bool isHoverSound = spriteButtonSound.getGlobalBounds().contains(mousePos);
+            if (isHoverSound && !wasHoverSound) {
+                Hover.playHover();
+            }
+            wasHoverSound = isHoverSound;
+            wasHoverExit = isHoverExit;
+              wasHoverAbout = isHoverAbout;
+            wasHoverStart = isHoverStart;
+            
+            if (isHoverStart){
                 spriteButtonStart.setScale({0.31f, 0.31f});
                 spriteButtonStart.setTexture(texture.buttonStartAnimation);
                 spriteBackgroundDragone.setTexture(texture.backgroundDragonAnimation);
@@ -105,7 +127,9 @@ using namespace std;
                 spriteBackgroundDragone.setTexture(texture.backgroundDragon);
             }
 
-            if (spriteButtonAbout.getGlobalBounds().contains(mousePos)) {
+            
+          
+            if (isHoverAbout) {
                 spriteButtonAbout.setScale({0.325f, 0.325f});
                 spriteButtonAbout.setTexture(texture.buttonAboutAnimation);
             } else {
@@ -113,7 +137,8 @@ using namespace std;
                 spriteButtonAbout.setTexture(texture.buttonAbout);
             }
 
-            if (spriteButtonExit.getGlobalBounds().contains(mousePos)) {
+            
+            if (isHoverExit) {
                 spriteButtonExit.setScale({0.31f, 0.31f});
                 spriteButtonExit.setTexture(texture.buttonExitAnimation);
             } else {
@@ -128,41 +153,73 @@ using namespace std;
                 spriteButtonSound.setTexture(texture.buttonSound, true);
             }
 
-            if (spriteButtonSound.getGlobalBounds().contains(mousePos)) {
-                spriteButtonSound.setScale({0.21f, 0.21f});
-            } else {
-                spriteButtonSound.setScale({0.2f, 0.2f});
-            }
             
-
+            if (isHoverSound) {
+                spriteButtonSound.setScale({0.11f, 0.11f});
+            } else {
+                spriteButtonSound.setScale({0.1f, 0.1f});
+            }
+        } else {
+            wasHoverStart = false;
+            wasHoverAbout = false;
+            wasHoverExit = false;
+            wasHoverSound = false;
         }
 
         if (MenuOption == MenuState::Game && GameOption == GameState::GameOver) {
 
-            if (spriteButtonReplayGameOver.getGlobalBounds().contains(mousePos)) {
+            bool isHoverReplay = spriteButtonReplayGameOver.getGlobalBounds().contains(mousePos);
+            if (isHoverReplay && !wasHoverReplay) {
+                Hover.playHover();
+            }
+            wasHoverReplay = isHoverReplay;
+
+            bool isHoverBackGameOver = spriteButtonBackGameOver.getGlobalBounds().contains(mousePos);
+            if (isHoverBackGameOver && !wasHoverBackGameOver) {
+                Hover.playHover();
+            }
+            wasHoverBackGameOver = isHoverBackGameOver;
+
+            if (isHoverReplay) {
                 spriteButtonReplayGameOver.setScale({0.36f, 0.36f});
+                spriteButtonReplayGameOver.setTexture(texture.buttonReplayGameOverAnimation);
                 spriteBackgroundGameOver.setTexture(texture.backgroundGameOverAnimation);
             } else {
                 spriteButtonReplayGameOver.setScale({0.35f, 0.35f});
+                spriteButtonReplayGameOver.setTexture(texture.buttonReplayGameOver);
                 spriteBackgroundGameOver.setTexture(texture.backgroundGameOver);
             }
 
-            if (spriteButtonBackGameOver.getGlobalBounds().contains(mousePos)) {
+            
+            if (isHoverBackGameOver) {
                 spriteButtonBackGameOver.setScale({0.37f, 0.37f});
+                spriteButtonBackGameOver.setTexture(texture.buttonBackGameOverAnimation);
             } else {
                 spriteButtonBackGameOver.setScale({0.36f, 0.36f});
+                spriteButtonBackGameOver.setTexture(texture.buttonBackGameOver);
             }
+        } else {
+            wasHoverReplay = false;
+            wasHoverBackGameOver = false;
         }
 
         if (MenuOption == MenuState::About) {
-
-            if (spriteButtonBack.getGlobalBounds().contains(mousePos)) {
+            bool isHoverBack = spriteButtonBack.getGlobalBounds().contains(mousePos);
+            if (isHoverBack && !wasHoverBack) {
+                Hover.playHover();
+            }
+            wasHoverBack = isHoverBack;
+            
+            if (isHoverBack) {
                 spriteButtonBack.setScale({0.36f, 0.36f});
                 spriteButtonBack.setTexture(texture.buttonBackAnimation);
             } else {
                 spriteButtonBack.setScale({0.35f, 0.35f});
                 spriteButtonBack.setTexture(texture.buttonBack);
             }
+            
+        } else {
+            wasHoverBack = false;
         }
     }
 

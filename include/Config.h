@@ -91,7 +91,7 @@ class GameApp : public Config {
         }
 
         void Hover(RenderWindow& window) {
-            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption, isMute);
+            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption, isMute, sound);
         }
 
         void Animation() {

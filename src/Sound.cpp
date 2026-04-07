@@ -22,6 +22,9 @@
         if (!musicDamage.openFromFile("sound/Damage.wav"))return false;
             musicDamage.setVolume(60.f);
 
+        if (!musicHover.openFromFile("sound/Hover.mp3"))return false;
+            musicHover.setVolume(60.f);
+
         return true;
     }
 
@@ -55,6 +58,11 @@
 
     void GameSound::playDamage() {
         DisplaySound(musicDamage);
+    }
+
+    
+    void GameSound::playHover() {
+        DisplaySound(musicHover);
     }
 
     void GameSound::pauseJump() {
