@@ -1,0 +1,69 @@
+#pragma once
+
+#include <SFML/Graphics.hpp>
+#include <vector>
+
+#include "Background.h"
+#include "Location.h"
+
+using namespace sf;
+using namespace std;
+
+    class GameSprites {
+        public:
+
+            // Player
+
+                Sprite player;
+
+            // Obstacle
+
+                vector<Sprite> obstacleListRun;
+                vector<Sprite> obstacleListFly;
+
+            // Background 
+
+                Sprite spriteBackgroundMenu;
+                Sprite spriteBackgroundAbout;
+                Sprite spriteBackgroundStart;
+                Sprite spriteBackgroundGameOver;
+            
+            // Logo
+
+                Sprite spriteBackgroundNom;
+                Sprite spriteBackgroundHeath1;
+                Sprite spriteBackgroundHeath2;
+                Sprite spriteBackgroundHeath3;
+                Sprite spriteBackgroundCadreHealt;
+                Sprite spriteBackgroundCadreScore;
+                Sprite spriteBackgroundDragone;
+
+            // Button
+
+                Sprite spriteButtonStart;
+                Sprite spriteButtonAbout;
+                Sprite spriteButtonQuit;
+                Sprite spriteButtonBack;
+                Sprite spriteButtonReplayGameOver;
+                Sprite spriteButtonBackGameOver;
+
+                Sprite spriteButtonStartAnimation;
+                Sprite spriteButtonAboutAnimation;
+                Sprite spriteButtonQuitAnimation;
+                Sprite spriteButtonBackAnimation;
+                Sprite spriteButtonReplayGameOverAnimation;
+                Sprite spriteButtonBackGameOverAnimation;
+
+    
+            // constructor 
+                GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
+
+            // Hover 
+                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption);
+
+        private:
+
+            // Full Background
+                static void SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window);
+
+    };

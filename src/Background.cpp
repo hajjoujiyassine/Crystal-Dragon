@@ -1,0 +1,68 @@
+#include "../include/Background.h"
+
+using namespace sf;
+using namespace std;
+
+bool GameBackground::Download() {
+        return
+        
+            // Player
+
+                DownloadImages(playerRun, "image/Sprite/Player/Run") &&
+                DownloadImages(playerJump, "image/Sprite/Player/Jump") &&
+                DownloadImage(playerProtect, "image/Sprite/Player/Protect.png") &&
+                DownloadImage(playerCurvature, "image/Sprite/Player/Duck.png") &&
+
+            // Obstacle
+
+                DownloadImages(obstacleFly, "image/Sprite/Obstacle/Fly") &&
+                DownloadImages(obstacleRun, "image/Sprite/Obstacle/Run") &&
+
+            // Background
+
+                DownloadImage(backgroundNom, "image/Logo/Nom.png") &&
+                DownloadImage(backgroundMenu, "image/Background/BackgroundMenu.png") &&
+                DownloadImage(backgroundAbout, "image/Background/BackgroundAbout.png") &&
+                DownloadImage(backgroundStart, "image/Background/BackgroundGame.png") &&
+                DownloadImage(backgroundGameOver, "image/Background/BackgroundGameOver.png") &&
+                DownloadImage(backgroundGameOverAnimation, "image/Background/BackgroundGameOverAnimation.png") &&
+                
+                DownloadImage(backgroundHeath, "image/Logo/Heath.png") &&
+                DownloadImage(backgroundFrameScore, "image/Logo/CaderScore.png") &&
+                DownloadImage(backgroundFrameHealt, "image/Logo/CaderHealt.png") &&
+                DownloadImage(backgroundDragon, "image/Logo/Dragon.png") &&
+                DownloadImage(backgroundDragonAnimation, "image/Logo/DragonAnimation.png") &&
+
+            // Button
+
+                DownloadImage(buttonStart, "image/Button/ButtonStart.png") &&
+                DownloadImage(buttonStartAnimation, "image/Button/ButtonStartAnimation.png") &&
+                DownloadImage(buttonAbout, "image/Button/ButtonAbout.png") &&
+                DownloadImage(buttonAboutAnimation, "image/Button/ButtonAboutAnimation.png") &&
+                DownloadImage(buttonQuit, "image/Button/ButtonQuit.png") &&
+                DownloadImage(buttonQuitAnimation, "image/Button/ButtonQuitAnimation.png") &&
+                
+                DownloadImage(buttonBack, "image/Button/ButtonBack.png") &&
+                DownloadImage(buttonBackAnimation, "image/Button/ButtonBackAnimation.png") &&
+                DownloadImage(buttonReplayGameOver, "image/Button/ButtonReplay.png") &&
+                DownloadImage(buttonReplayGameOverAnimation, "image/Button/ButtonReplayAnimation.png") &&
+                DownloadImage(buttonBackGameOver, "image/Button/ButtonBack.png") &&
+                DownloadImage(buttonBackGameOverAnimation, "image/Button/ButtonBackAnimation.png");
+}
+
+    bool GameBackground::DownloadImage(Texture& Image, const string& Location) {
+        return Image.loadFromFile(Location);
+    }
+
+    
+    bool GameBackground::DownloadImages(vector<Texture>& Image, const string& Location) {
+        int NombreImage = 1;
+            for (Texture& Img : Image) {
+                if (!Img.loadFromFile(Location + to_string(NombreImage) + ".png")) {
+                     return false;
+                }
+
+            ++NombreImage;
+            }
+        return true;
+    }
