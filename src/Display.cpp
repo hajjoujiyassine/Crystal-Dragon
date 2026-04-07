@@ -33,7 +33,9 @@ using namespace std;
         switch (menuOption) {
 
             case MenuState::Menu: {
+                
                 window.draw(sprites.spriteBackgroundMenu);
+               
                 window.draw(sprites.spriteButtonStart);
                 window.draw(sprites.spriteButtonAbout);
                 window.draw(sprites.spriteButtonSettings);
@@ -44,12 +46,15 @@ using namespace std;
 
                 window.draw(text.demo);
                 window.draw(text.version);
+                
                 break;
             }
 
             case MenuState::Game: {
+                
                 text.scoreText.setString("Score : " + to_string(score));
                 text.highScoreText.setString("High Score : " + to_string(highScore));
+                
                 text.scoreResult1.setString(to_string(score));
                 text.scoreResult2.setString(to_string(highScore));
 
@@ -73,6 +78,7 @@ using namespace std;
                             scoreClock.restart();
                             gameOption = GameState::Playing;
                         }
+                       
                         break;
                     }
 
@@ -106,18 +112,23 @@ using namespace std;
                         }
 
                         window.draw(sprites.player);
+                        
                         break;
                     }
 
                     case GameState::GameOver: {
+                        
                         sound.dragonPlayed = false;
                         sound.pauseJump();
 
                         window.draw(sprites.spriteBackgroundGameOver);
+                        
                         window.draw(text.scoreResult1);
                         window.draw(text.scoreResult2);
+                        
                         window.draw(sprites.spriteButtonReplayGameOver);
                         window.draw(sprites.spriteButtonBackGameOver);
+                       
                         break;
                     }
                 }
@@ -126,24 +137,34 @@ using namespace std;
             }
             
             case MenuState::Settings: {
+                
                 window.draw(sprites.spriteBackgroundSettings);
                 window.draw(sprites.spriteBackgroundFrame);
                 window.draw(sprites.spriteButtonBack);
+                
+                window.draw(sprites.spriteButtonMusic);
                 window.draw(sprites.spriteButtonSound);
+                
                 window.draw(text.Music);
                 window.draw(text.Sound);
+               
                 break;
+
             }
 
 
             case MenuState::About: {
+                
                 window.draw(sprites.spriteBackgroundAbout);
                 window.draw(sprites.spriteButtonBack);
+                
                 break;
             }
 
             case MenuState::Exit: {
+                
                 window.close();
+                
                 break;
             }
         }

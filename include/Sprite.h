@@ -49,6 +49,7 @@ using namespace std;
                 Sprite spriteButtonBack;
                 Sprite spriteButtonSettings;
 
+                Sprite spriteButtonMusic;
                 Sprite spriteButtonSound;
                 Sprite spriteButtonMute;
 
@@ -69,7 +70,7 @@ using namespace std;
                 GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
 
             // Hover 
-                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption, bool& isMute,GameSound& hover);
+                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption,  bool &isMuteSound,bool &isMuteMusic,GameSound& hover);
 
         private:
             // Track hover transitions so sound only plays on enter.

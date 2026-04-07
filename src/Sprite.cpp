@@ -8,12 +8,15 @@ using namespace std;
         : player(texture.playerRun[0]),
 
         spriteBackgroundMenu(texture.backgroundMenu),
-        spriteBackgroundLoading(texture.backgroundLoading),
+        
+        spriteBackgroundStart(texture.backgroundStart),
         spriteBackgroundSettings(texture.backgroundSettings),
         spriteBackgroundAbout(texture.backgroundAbout),
-        spriteBackgroundStart(texture.backgroundStart),
+
+        spriteBackgroundLoading(texture.backgroundLoading),
         spriteBackgroundGameOver(texture.backgroundGameOver),
 
+        
         spriteBackgroundNom(texture.backgroundNom),
         spriteBackgroundFrame(texture.backgroundFrame),
         spriteBackgroundHeath1(texture.backgroundHeath),
@@ -28,6 +31,7 @@ using namespace std;
         spriteButtonExit(texture.buttonExit),
         spriteButtonSettings(texture.buttonSettings),
         spriteButtonSound(texture.buttonSound),
+        spriteButtonMusic(texture.buttonMusic),
         spriteButtonMute(texture.buttonMute),
         spriteButtonBack(texture.buttonBack),
         spriteButtonReplayGameOver(texture.buttonReplayGameOver),
@@ -77,12 +81,16 @@ using namespace std;
         spriteButtonBack.setPosition({500.f, 750.f});
 
         spriteButtonSound.setPosition({50.f, 50.f});
+        spriteButtonMusic.setPosition({600.f, 50.f});
+
+        spriteButtonSound.setScale({.2f, .2f});
+        spriteButtonMusic.setScale({0.2f, 0.2f});
        
         spriteButtonReplayGameOver.setPosition({200.f, 630.f});
         spriteButtonBackGameOver.setPosition({200.f, 750.f});
     }
 
-    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMute,GameSound &Hover) {
+    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMuteSound,bool &isMuteMusic,GameSound &Hover) {
         
         Vector2f mousePos = (Vector2f)Mouse::getPosition(window);
        
@@ -152,7 +160,7 @@ using namespace std;
             }
     
 
-            if (isMute) {
+            if (isMuteMusic) {
                 spriteButtonSound.setTexture(texture.buttonMute, true);
             } else {
                 spriteButtonSound.setTexture(texture.buttonSound, true);
@@ -221,17 +229,11 @@ using namespace std;
 
         if (MenuOption == MenuState::Settings) {
 
-            bool isHoverSound = spriteButtonSound.getGlobalBounds().contains(mousePos);
-            if (isHoverSound && !wasHoverSound) {
-                Hover.playHover();
-            }
-
             bool isHoverBack = spriteButtonBack.getGlobalBounds().contains(mousePos);
             if (isHoverBack && !wasHoverBack) {
                 Hover.playHover();
             }
             wasHoverBack = isHoverBack;
-            wasHoverSound = isHoverSound;
             
             if (isHoverBack) {
                 spriteButtonBack.setScale({0.36f, 0.36f});
@@ -241,16 +243,17 @@ using namespace std;
                 spriteButtonBack.setTexture(texture.buttonBack);
             }
 
-             if (isHoverSound) {
-                spriteButtonSound.setScale({.2f, .2f});
-            } else {
-                spriteButtonSound.setScale({.2f, .2f});
-            }
 
-            if (isMute) {
+            if (isMuteSound) {
                 spriteButtonSound.setTexture(texture.buttonMute, true);
             } else {
                 spriteButtonSound.setTexture(texture.buttonSound, true);
+            }
+
+            if (isMuteMusic) {
+                spriteButtonMusic.setTexture(texture.buttonMute, true);
+            } else {
+                spriteButtonMusic.setTexture(texture.buttonMute, true);
             }
             
         } else {

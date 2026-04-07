@@ -42,6 +42,7 @@ using namespace std;
                 Texture buttonBack;
                 Texture buttonBackAnimation;
 
+                Texture buttonMusic;
                 Texture buttonSound;
                 Texture buttonMute;
                 

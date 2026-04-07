@@ -54,7 +54,8 @@ public:
     int dead = 0;
     int score = 0;
     int highScore = 0;
-    bool isMute = false;
+    bool isMuteSound = false;
+    bool isMuteMusic = false;
 
         // Effect
     float shakeTime = 0.f;
@@ -91,7 +92,7 @@ class GameApp : public Config {
         }
 
         void Hover(RenderWindow& window) {
-            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption, isMute, sound);
+            ChangeSprites().HoverButton(texture, window, menuStateOption, gameStateOption, isMuteSound,isMuteMusic, sound);
         }
 
         void Animation() {
@@ -122,7 +123,7 @@ class GameApp : public Config {
                     dead, score, Speed, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
                     sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound, sprites.spriteButtonSound, 
-                    isMute,sprites.spriteButtonSettings);
+                    isMuteMusic,sprites.spriteButtonSettings);
             }
         }
 

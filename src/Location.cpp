@@ -10,7 +10,7 @@ using namespace std;
         bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
         GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
         vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
-        GameSound& sound, Sprite& spriteButtonSound, bool& isMute,Sprite& spriteButtonSettings) {
+        GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings) {
             if (!event->is<Event::MouseButtonPressed>()) {
                 return;
         }
@@ -78,12 +78,12 @@ using namespace std;
             }
             else if (spriteButtonSound.getGlobalBounds().contains(mousePosLocationEffects)) {
                 sound.playButton();
-                if (!isMute) {
+                if (!isMuteMusic) {
                     sound.StopMusic();
-                    isMute = true;
+                    isMuteMusic = true;
                 } else {
                     sound.PlayMusic();
-                    isMute = false;
+                    isMuteMusic = false;
                 }
             }
         }
