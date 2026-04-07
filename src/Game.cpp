@@ -3,8 +3,8 @@
 using namespace sf;
 using namespace std;
 
-    void handleGameLogic(MenuState menuStateOption, GameState& gameStateOption, Sprite& player, float playerX, float playerY,
-        float& velocityY, float gravity, float jumpForce, bool& onGround, bool& isCurvature, bool& isProtect,
+    void GameLogic(MenuState menuStateOption, GameState& gameStateOption, Sprite& player, float playerX, float playerY,
+        float& Speed, float gravity, float jumpForce, bool& onGround, bool& isCurvature, bool& isProtect,
         float& obstacleSpeed, int& dead, int& score, int& highScore, Clock& obstacleSpawnClock, Clock& scoreClock,
         GameAnimation& animation, vector<Sprite>& obstacleListRun, vector<Sprite>& obstacleListFly,
         const vector<Texture>& playerRun, const vector<Texture>& playerJump, const vector<Texture>& obstacleRun,
@@ -13,13 +13,12 @@ using namespace std;
         
             if (menuStateOption != MenuState::Game || gameStateOption != GameState::Playing) {
                 return ;
-        }
+            }
 
-        // Mouvement Player
-
+       
             if (Keyboard::isKeyPressed(Keyboard::Key::Up) && onGround && !isCurvature) {
-                velocityY = jumpForce;
-                shakeTime = 0.1f;
+                Speed = jumpForce;
+                shakeTime = 0.2f;
                 onGround = false;
                 sound.playJump();
             }
@@ -35,21 +34,18 @@ using namespace std;
                 curvaturePressed = false;
             }
         
-        // Logique game
+            Speed += gravity;
+            player.move({0.f, Speed});
 
-            velocityY += gravity;
-            player.move({0.f, velocityY});
-
-        // position player
 
             if (player.getPosition().y >= playerY) {
-                velocityY = 0.f;
+                Speed = 0.f;
                 onGround = true;
 
                 if (isCurvature) {
                     player.setPosition({playerX, playerY + 50});
                     if (!isProtect) {
-            player.setTexture(playerCurvature);
+                        player.setTexture(playerCurvature);
                     }
                 } else if (isProtect) {
                     player.setPosition({playerX, playerY + 50});
@@ -61,8 +57,6 @@ using namespace std;
                 }
             }
 
-        // Spaen obstacle
-
             if (obstacleSpawnClock.getElapsedTime().asSeconds() > 2.f) {
                 int randObstacle = rand() % 2;
 
@@ -72,9 +66,9 @@ using namespace std;
                     float desiredHeightFly = 200.f;
                     FloatRect bounds = obs.getLocalBounds();
                     float scale = desiredHeightFly / bounds.size.y;
-                    obs.setScale({scale, scale});
-
+                    
                     obs.setPosition({1500.f, 350.f});
+                    obs.setScale({scale, scale});
                     obstacleListFly.push_back(obs);
                 } else {
                     Sprite obs(obstacleRun[animation.currentObstacleRun]);
@@ -86,8 +80,6 @@ using namespace std;
                 obstacleSpawnClock.restart();
             }
 
-        // Mouvement Obstacle
-
             for (int i = 0; i < obstacleListRun.size(); i++) {
                 obstacleListRun[i].move({-obstacleSpeed, 0.f});
             }
@@ -96,8 +88,6 @@ using namespace std;
                 obstacleListFly[i].move({-obstacleSpeed, 0.f});
             }
 
-        // List Obstacle Run
-
             for (int i = 0; i < obstacleListRun.size(); i++) {
                 if (!isProtect && player.getGlobalBounds().findIntersection(obstacleListRun[i].getGlobalBounds())) {
                     if (obstacleListRun[i].getPosition().x > player.getPosition().x) {
@@ -105,54 +95,51 @@ using namespace std;
                             sound.playDamage();
                             damagePressed = true;
                         }
-                        dead++;
-                        isProtect = true;
-                        player.setTexture(playerProtect);
-                        animation.protectClock.restart();
-                        obstacleListRun.erase(obstacleListRun.begin() + i);
-                        i--;
-                    }
+                    dead++;
+                    isProtect = true;
+                    player.setTexture(playerProtect);
+                    animation.protectClock.restart();
+                    obstacleListRun.erase(obstacleListRun.begin() + i);
+                    i--;
+                }
 
-                    if (dead == 3) {
-                        gameStateOption = GameState::GameOver;
+                if (dead == 3) {
+                    gameStateOption = GameState::GameOver;
 
-                        if (score > highScore) {
-                            highScore = score;
-                        }
+                    if (score > highScore) {
+                        highScore = score;
                     }
                 }
             }
+        }
 
-        // List Obstacle Fly  
 
-            for (int i = 0; i < obstacleListFly.size(); i++) {
-                if (!isProtect && player.getGlobalBounds().findIntersection(obstacleListFly[i].getGlobalBounds())) {
-                    if (obstacleListFly[i].getPosition().x > player.getPosition().x || !onGround) {
-                        if (!damagePressed) {
-                            sound.playDamage();
-                            damagePressed = true;
-                        }
-                        dead++;
-                        isProtect = true;
-                        player.setTexture(playerProtect);
-                        animation.protectClock.restart();
-                        obstacleListFly.erase(obstacleListFly.begin() + i);
-                        i--;
+        for (int i = 0; i < obstacleListFly.size(); i++) {
+            if (!isProtect && player.getGlobalBounds().findIntersection(obstacleListFly[i].getGlobalBounds())) {
+                if (obstacleListFly[i].getPosition().x > player.getPosition().x || !onGround) {
+                    if (!damagePressed) {
+                        sound.playDamage();
+                        damagePressed = true;
                     }
+                    dead++;
+                    isProtect = true;
+                    player.setTexture(playerProtect);
+                    animation.protectClock.restart();
+                    obstacleListFly.erase(obstacleListFly.begin() + i);
+                    i--;
+                }
 
-                    if (dead == 3) {
-                        gameStateOption = GameState::GameOver;
+                if (dead == 3) {
+                    gameStateOption = GameState::GameOver;
 
-                        if (score > highScore) {
-                            highScore = score;
-                        }
+                    if (score > highScore) {
+                        highScore = score;
                     }
                 }
             }
-
-        // Score 
+        }
 
         score = static_cast<int>(scoreClock.getElapsedTime().asSeconds() * 10.f);
-        obstacleSpeed = 7.5f + score / 30.f;
+        obstacleSpeed = 7.5f + score / 40.f;
         
     }

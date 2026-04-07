@@ -11,10 +11,13 @@ using namespace sf;
 
     using ViewGame = View;
 
+        // Make Animation Jump
     ViewGame CreateDisplayView(const RenderWindow& window);
 
+        // Application View
     void DisplayView(ViewGame& viewEffects, const RenderWindow& window, float& shakeTime);
 
+        // Display Game
     void Display(RenderWindow& window,const ViewGame& viewEffects,MenuState menuOption,GameState& gameOption,
         GameText& text,GameSprites& sprites, Clock& clockLoading,Clock& scoreClock,int score,int highScore,int dead,GameSound& sound
     );

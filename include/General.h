@@ -43,7 +43,7 @@ public:
 
     // Jump
 
-        float velocityY = 0.f;
+        float Speed = 0.f;
         float gravity = .3f;
         float jumpForce = -13.5f;
         bool onGround = true;
@@ -127,7 +127,7 @@ class GameApp : public Genirela {
                 ChangeLocal(event, window, menuStateOption, gameStateOption, sprites.spriteButtonStart,
                     sprites.spriteButtonAbout, sprites.spriteButtonExit, sprites.spriteButtonBack,
                     sprites.spriteButtonReplayGameOver, sprites.spriteButtonBackGameOver, clockLoding, scoreClock,
-                    dead, score, velocityY, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
+                    dead, score, Speed, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
                     sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound);
             }
@@ -136,7 +136,7 @@ class GameApp : public Genirela {
         void updateGame() {
             GameSprites& sprites = getSprites();
 
-            handleGameLogic(menuStateOption, gameStateOption, sprites.player, playerX, playerY, velocityY, gravity,
+            GameLogic(menuStateOption, gameStateOption, sprites.player, playerX, playerY, Speed, gravity,
                 jumpForce, onGround, isCurvature, isProtect, obstacleSpeed, dead, score, highScore,
                 obstacleSpawnClock, scoreClock, animation, sprites.obstacleListRun, sprites.obstacleListFly,
                 texture.playerRun, texture.playerJump, texture.obstacleRun, texture.obstacleFly,
