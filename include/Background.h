@@ -11,7 +11,6 @@ using namespace std;
         public:
 
             // Background 
-
                 Texture backgroundMenu;
                 Texture backgroundAbout;
                 Texture backgroundSettings;

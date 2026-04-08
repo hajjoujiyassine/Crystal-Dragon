@@ -70,7 +70,7 @@ using namespace std;
         spriteBackgroundHeath1.setScale({0.04f, 0.04f});
         spriteBackgroundHeath2.setScale({0.04f, 0.04f});
         spriteBackgroundHeath3.setScale({0.04f, 0.04f});
-        spriteBackgroundFrameHeath.setScale({.35f, .4f});
+        spriteBackgroundFrameHeath.setScale({.35f, .45f});
         spriteBackgroundFrameScore.setScale({.35f, .3f});
         spriteBackgroundDragone.setScale({0.4f, 0.4f});
 
@@ -80,19 +80,20 @@ using namespace std;
         spriteButtonExit.setPosition({550.f, 730.f});
         spriteButtonBack.setPosition({500.f, 750.f});
 
-        spriteButtonSound.setPosition({50.f, 50.f});
-        spriteButtonMusic.setPosition({600.f, 50.f});
+        spriteButtonSound.setPosition({1000.f, 450.f});
+        spriteButtonMusic.setPosition({1000.f, 150.f});
 
-        spriteButtonSound.setScale({.2f, .2f});
-        spriteButtonMusic.setScale({0.2f, 0.2f});
+        spriteButtonSound.setScale({.15f, .15f});
+        spriteButtonMusic.setScale({0.15f, 0.15f});
        
         spriteButtonReplayGameOver.setPosition({200.f, 630.f});
         spriteButtonBackGameOver.setPosition({200.f, 750.f});
     }
 
-    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, GameState GameOption, bool &isMuteSound,bool &isMuteMusic,GameSound &Hover) {
+    void GameSprites::HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState MenuOption, 
+         GameState GameOption, bool &isMuteSound,bool &isMuteMusic,GameSound &Hover) {
         
-        Vector2f mousePos = (Vector2f)Mouse::getPosition(window);
+        Vector2f mousePos = window.mapPixelToCoords(Mouse::getPosition(window));
        
 
         if (MenuOption == MenuState::Menu) {
@@ -157,13 +158,6 @@ using namespace std;
             } else {
                 spriteButtonExit.setScale({0.3f, 0.3f});
                 spriteButtonExit.setTexture(texture.buttonExit);
-            }
-    
-
-            if (isMuteMusic) {
-                spriteButtonSound.setTexture(texture.buttonMute, true);
-            } else {
-                spriteButtonSound.setTexture(texture.buttonSound, true);
             }
 
         } else {
@@ -253,7 +247,7 @@ using namespace std;
             if (isMuteMusic) {
                 spriteButtonMusic.setTexture(texture.buttonMute, true);
             } else {
-                spriteButtonMusic.setTexture(texture.buttonMute, true);
+                spriteButtonMusic.setTexture(texture.buttonMusic, true);
             }
             
         } else {

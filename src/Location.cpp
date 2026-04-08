@@ -10,13 +10,13 @@ using namespace std;
         bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
         GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
         vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
-        GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings) {
+        GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings,bool& isMuteSound,
+        Sprite& spriteButtonMusic) {
             if (!event->is<Event::MouseButtonPressed>()) {
                 return;
         }
 
-        Vector2i mousePosLocation = Mouse::getPosition(window);
-        Vector2f mousePosLocationEffects(static_cast<float>(mousePosLocation.x), static_cast<float>(mousePosLocation.y));
+        Vector2f mousePosLocationEffects = window.mapPixelToCoords(Mouse::getPosition(window));
 
         if (menuStateOption == MenuState::Menu) {
             if (spriteButtonStart.getGlobalBounds().contains(mousePosLocationEffects)) {
@@ -76,16 +76,31 @@ using namespace std;
                 sound.playButton();
                 menuStateOption = MenuState::Menu;
             }
+
             else if (spriteButtonSound.getGlobalBounds().contains(mousePosLocationEffects)) {
-                sound.playButton();
+                if (!isMuteSound) {
+                    sound.playButton();
+                    sound.SetEffectsMuted(true);
+                    isMuteSound = true;
+                } else {
+                    sound.playButton();
+                    sound.SetEffectsMuted(false);
+                    isMuteSound = false;
+                }
+            }
+
+            else if (spriteButtonMusic.getGlobalBounds().contains(mousePosLocationEffects)) {
                 if (!isMuteMusic) {
                     sound.StopMusic();
                     isMuteMusic = true;
+                    sound.playButton();
                 } else {
+                    sound.playButton();
                     sound.PlayMusic();
                     isMuteMusic = false;
                 }
             }
+            
         }
                 
 

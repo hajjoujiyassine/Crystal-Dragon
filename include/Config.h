@@ -54,6 +54,8 @@ public:
     int dead = 0;
     int score = 0;
     int highScore = 0;
+    
+        //Sound
     bool isMuteSound = false;
     bool isMuteMusic = false;
 
@@ -123,7 +125,7 @@ class GameApp : public Config {
                     dead, score, Speed, onGround, isCurvature, isProtect, curvaturePressed, damagePressed,
                     obstacleSpeed, animation, sprites.player, playerX, playerY, sprites.obstacleListRun,
                     sprites.obstacleListFly, obstacleSpawnClock, texture.playerRun, sound, sprites.spriteButtonSound, 
-                    isMuteMusic,sprites.spriteButtonSettings);
+                    isMuteMusic,sprites.spriteButtonSettings,isMuteSound,sprites.spriteButtonMusic);
             }
         }
 

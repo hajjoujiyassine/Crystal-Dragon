@@ -37,11 +37,43 @@
         music.stop();
     }
 
+    void GameSound::SetEffectsMuted(bool isMute) {
+        effectsMuted = isMute;
+        if (effectsMuted) {
+            musicCurvature.stop();
+            musicJump.stop();
+            musicDragon.stop();
+            musicDamage.stop();
+            dragonPlayed = false;
+        }
+    }
+
+    bool GameSound::IsEffectsMuted() const {
+        return effectsMuted;
+    }
+
+    void GameSound::playSound() {
+        if (effectsMuted) return;
+        musicCurvature.play();
+        musicJump.play();
+        musicDragon.play();
+        musicDamage.play();
+    }
+
+    void GameSound::stopSpund() {
+        musicCurvature.stop();
+        musicJump.play();
+        musicDragon.play();
+        musicDamage.play();
+    }
+
     void GameSound::playCurvature() {
+        if (effectsMuted) return;
         DisplaySound(musicCurvature);
     }
 
     void GameSound::playJump() {
+        if (effectsMuted) return;
         DisplaySound(musicJump);
     }
 
@@ -50,6 +82,7 @@
     }
 
     void GameSound::playDragon() {
+        if (effectsMuted) return;
         if (!dragonPlayed) {
             musicDragon.play(); 
             dragonPlayed = true;
@@ -57,11 +90,13 @@
     }
 
     void GameSound::playDamage() {
+        if (effectsMuted) return;
         DisplaySound(musicDamage);
     }
 
     
     void GameSound::playHover() {
+        if (effectsMuted) return;
         DisplaySound(musicHover);
     }
 

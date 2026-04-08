@@ -37,4 +37,5 @@ using namespace std;
             bool& isCurvature, bool& isProtect, bool& curvaturePressed, bool& damagePressed, float& obstacleSpeed,
             GameAnimation& animation, Sprite& player, float playerX, float playerY, vector<Sprite>& obstacleListRun,
             vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
-            GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings);
+            GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings,
+            bool& isMuteSound,Sprite& spriteButtonMusic);

@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
 
 #include "../include/Config.h"
 
@@ -11,6 +12,14 @@ int main() {
     
     RenderWindow window(VideoMode({1500, 900}), "Crystal Dragon ");
     window.setFramerateLimit(120);
+
+    Image icon;
+
+    if (!icon.loadFromFile("image/Logo/Logo.png")) {
+        cout << "Error loading icon\n";
+    } else {
+        window.setIcon(icon);
+    }
 
     srand((time(0)));
 

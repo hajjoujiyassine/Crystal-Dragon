@@ -22,6 +22,12 @@ class GameSound {
             // Use Sounds
         void StopMusic();
         void PlayMusic();
+        void SetEffectsMuted(bool muted);
+        bool IsEffectsMuted() const;
+        
+        void stopSpund();
+        void playSound();
+        
         void playCurvature();
         void playJump();
         void playButton();
@@ -31,6 +37,7 @@ class GameSound {
         void playHover();
 
         bool dragonPlayed = false;
+        bool effectsMuted = false;
 
     private:
             // Display Sounds
