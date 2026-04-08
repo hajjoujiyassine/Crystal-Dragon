@@ -11,7 +11,6 @@ using namespace sf;
 
     using ViewGame = View;
 
-    
         // Make Animation Jump
     ViewGame CreateDisplayView(const RenderWindow& window);
 
@@ -20,5 +19,5 @@ using namespace sf;
 
         // Display Game
     void Display(RenderWindow& window,const ViewGame& viewEffects,MenuState menuOption,GameState& gameOption,
-        GameText& text,GameSprites& sprites, Clock& clockLoading,Clock& scoreClock,int score,int highScore,int dead,GameSound& sound
-    );
+        GameText& text,GameSprites& sprites, Clock& clockLoading,Clock& scoreClock,int score,int highScore,
+        int dead,GameSound& sound);

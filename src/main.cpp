@@ -15,11 +15,10 @@ int main() {
 
     Image icon;
 
-    if (!icon.loadFromFile("image/Logo/Logo.png")) {
+    if (!icon.loadFromFile("image/Logo/Icon.png")) {
         cout << "Error loading icon\n";
-    } else {
-        window.setIcon(icon);
     }
+        window.setIcon(icon);
 
     srand((time(0)));
 

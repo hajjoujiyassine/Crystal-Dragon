@@ -28,7 +28,6 @@
         return true;
     }
 
-    
     void GameSound::PlayMusic() {
         music.play();
     }
@@ -93,8 +92,7 @@
         if (effectsMuted) return;
         DisplaySound(musicDamage);
     }
-
-    
+ 
     void GameSound::playHover() {
         if (effectsMuted) return;
         DisplaySound(musicHover);

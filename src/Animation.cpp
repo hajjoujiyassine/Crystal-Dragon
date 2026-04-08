@@ -18,7 +18,6 @@ using namespace std;
             obstacleAnimClockFly.restart();
         }
 
-
         void GameAnimation::AnimationPlayerRun(Sprite& player, const vector<Texture>& playerRun, bool onGround, bool isCurvature, bool isProtect) {
             
             if (onGround && !isCurvature && !isProtect &&
@@ -31,7 +30,6 @@ using namespace std;
                 playerAnimClock.restart();
             }
         }
-
 
         void GameAnimation::AnimationPlayerJump(Sprite& player, const vector<Texture>& playerJump, bool onGround, bool isCurvature, bool isProtect) {
             
@@ -46,7 +44,6 @@ using namespace std;
             }
 
         }
-
 
         void GameAnimation::AnimationObstacleFly(vector<Sprite>& obstacleListFly, const vector<Texture>& obstacleFly) {
             
@@ -66,7 +63,6 @@ using namespace std;
 
         }
 
-
         void GameAnimation::AnimationObstacleRun(vector<Sprite>& obstacleListRun, const vector<Texture>& obstacleRun) {
            
             if (obstacleAnimClockRun.getElapsedTime().asSeconds() > 0.15f) {
@@ -83,7 +79,6 @@ using namespace std;
 
         }
 
-        
         void GameAnimation::AnimationProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, const Texture& playerCurvature, bool& isProtect, bool onGround, bool isCurvature) {
             
             if (isProtect && protectClock.getElapsedTime().asSeconds() >= .3f) {

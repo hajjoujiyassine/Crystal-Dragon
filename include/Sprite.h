@@ -12,76 +12,72 @@ using namespace std;
     class GameSprites {
         public:
 
-            // Player
+                // Player
+            Sprite player;
 
-                Sprite player;
+                // Obstacle
+            vector<Sprite> obstacleListRun;
+            vector<Sprite> obstacleListFly;
 
-            // Obstacle
+                // Background 
+            Sprite spriteBackgroundNom;
+            Sprite spriteBackgroundMenu;
+            Sprite spriteBackgroundSettings;
+            Sprite spriteBackgroundAbout;
+            Sprite spriteBackgroundDragone;
 
-                vector<Sprite> obstacleListRun;
-                vector<Sprite> obstacleListFly;
-
-            // Background 
-
-                Sprite spriteBackgroundMenu;
-                Sprite spriteBackgroundLoading;
-                Sprite spriteBackgroundSettings;
-                Sprite spriteBackgroundAbout;
-                Sprite spriteBackgroundStart;
-                Sprite spriteBackgroundGameOver;
+            Sprite spriteBackgroundLoading;
+            Sprite spriteBackgroundStart;
+            Sprite spriteBackgroundGameOver;
             
-            // Logo
+            Sprite spriteBackgroundFrame;
+            Sprite spriteBackgroundHeath1;
+            Sprite spriteBackgroundHeath2;
+            Sprite spriteBackgroundHeath3;
+            Sprite spriteBackgroundFrameHeath;
+            Sprite spriteBackgroundFrameScore;
 
-                Sprite spriteBackgroundNom;
-                Sprite spriteBackgroundFrame;
-                Sprite spriteBackgroundHeath1;
-                Sprite spriteBackgroundHeath2;
-                Sprite spriteBackgroundHeath3;
-                Sprite spriteBackgroundFrameHeath;
-                Sprite spriteBackgroundFrameScore;
-                Sprite spriteBackgroundDragone;
+                // Button
+            Sprite spriteButtonStart;
+            Sprite spriteButtonStartAnimation;
+            Sprite spriteButtonSettings;
+            Sprite spriteButtonSettingsAnimation;
+            Sprite spriteButtonAbout;
+            Sprite spriteButtonAboutAnimation;
+            Sprite spriteButtonExit;
+            Sprite spriteButtonExitAnimation;
 
-            // Button
+            Sprite spriteButtonBack;
+            Sprite spriteButtonBackAnimation;   
+            Sprite spriteButtonReplayGameOver;
+            Sprite spriteButtonReplayGameOverAnimation;
+            Sprite spriteButtonBackGameOver;
+            Sprite spriteButtonBackGameOverAnimation;
+                
+            Sprite spriteButtonMusic;
+            Sprite spriteButtonSound;
+            Sprite spriteButtonMute;
 
-                Sprite spriteButtonStart;
-                Sprite spriteButtonAbout;
-                Sprite spriteButtonExit;
-                Sprite spriteButtonBack;
-                Sprite spriteButtonSettings;
+                // Change Sprite 
+            GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
 
-                Sprite spriteButtonMusic;
-                Sprite spriteButtonSound;
-                Sprite spriteButtonMute;
-
-                Sprite spriteButtonReplayGameOver;
-                Sprite spriteButtonBackGameOver;
-
-                Sprite spriteButtonStartAnimation;
-                Sprite spriteButtonAboutAnimation;
-                Sprite spriteButtonExitAnimation;
-                Sprite spriteButtonBackAnimation;
-                Sprite spriteButtonSettingsAnimation;
-
-                Sprite spriteButtonReplayGameOverAnimation;
-                Sprite spriteButtonBackGameOverAnimation;
-
-    
-            // constructor 
-                GameSprites(const GameBackground& texture, const RenderWindow& window, float playerX, float playerY);
-
-            // Hover 
-                void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, GameState gameStateOption,  bool &isMuteSound,bool &isMuteMusic,GameSound& hover);
+                // Hover 
+            void HoverButton(const GameBackground& texture, const RenderWindow& window, MenuState menuStateOption, 
+                GameState gameStateOption,  bool &isMuteSound,bool &isMuteMusic,GameSound& hover);
 
         private:
-            // Track hover transitions so sound only plays on enter.
+
+            // Track Hover
                 bool wasHoverStart = false;
+                bool wasHoverSettings = false;
                 bool wasHoverAbout = false;
                 bool wasHoverExit = false;
-                bool wasHoverSound = false;
-                bool wasHoverReplay = false;
-                bool wasHoverBackGameOver = false;
+                
                 bool wasHoverBack = false;
-                bool wasHoverSettings = false;
+                bool wasHoverReplayGameOver = false;
+                bool wasHoverBackGameOver = false;
+                
+                bool wasHoverSound = false;
 
             // Full Background
                 static void SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window);

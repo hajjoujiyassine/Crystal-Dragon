@@ -10,23 +10,21 @@
 using namespace sf;
 using namespace std;
 
-    // Menu
+        // Menu
+    enum class MenuState {
+        Menu,
+        Game,
+        Settings,
+        About,
+        Exit
+    };
 
-        enum class MenuState {
-            Menu,
-            Game,
-            Settings,
-            About,
-            Exit
-        };
-
-    // game
-
-        enum class GameState {
-            Loading,
-            Playing,
-            GameOver
-        };
+        // game
+    enum class GameState {
+        Loading,
+        Playing,
+        GameOver
+    };
     
     // Location
 

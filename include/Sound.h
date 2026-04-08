@@ -9,14 +9,14 @@ class GameSound {
 
             // Sounds
         Music music;
-        Music musicCurvature;
-        Music musicJump;
-        Music musicButton;
         Music musicDragon;
+        Music musicJump;
+        Music musicCurvature;
         Music musicDamage;
         Music musicHover;
+        Music musicButton;
         
-            // Download Sounds
+            // Import Sounds
         bool Download();
         
             // Use Sounds

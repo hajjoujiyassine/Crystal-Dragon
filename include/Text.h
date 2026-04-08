@@ -11,20 +11,20 @@ using namespace sf;
             Font fontGeorgia;
                 
                 //Texts
+            Text demo;
+            Text version;
+            Text loadingText;
+
             Text scoreText;
             Text highScoreText;
             Text scoreResult1;
             Text scoreResult2;
-           
-            Text loadingText;
-            
-            Text demo;
-            Text version;
 
             Text Music;
             Text Sound;
-
-
+               
+                // State 
             GameText();
-            bool Download();
+                // Position text
+            bool Position();
     };

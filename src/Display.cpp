@@ -9,7 +9,6 @@ using namespace std;
         return window.getDefaultView();
     }
 
-
     void DisplayView(ViewGame& viewEffects, const RenderWindow& window, float& shakeTime) {
         viewEffects = window.getDefaultView();
 
@@ -23,27 +22,24 @@ using namespace std;
         }
     }
 
-
     void Display(RenderWindow& window, const ViewGame& viewEffects,MenuState menuOption,GameState& gameOption,GameText& text,
-        GameSprites& sprites,Clock& clockLoading,Clock& scoreClock,int score,int highScore,int dead,GameSound& sound) 
-        {
-        window.setView(viewEffects);
-        window.clear();
+        GameSprites& sprites,Clock& clockLoading,Clock& scoreClock,int score,int highScore,int dead,GameSound& sound) {
+        
+            window.setView(viewEffects);
+            window.clear();
 
         switch (menuOption) {
 
             case MenuState::Menu: {
                 
                 window.draw(sprites.spriteBackgroundMenu);
-               
-                window.draw(sprites.spriteButtonStart);
-                window.draw(sprites.spriteButtonAbout);
-                window.draw(sprites.spriteButtonSettings);
-                window.draw(sprites.spriteButtonExit);
-
-                window.draw(sprites.spriteBackgroundDragone);
                 window.draw(sprites.spriteBackgroundNom);
-
+                window.draw(sprites.spriteButtonStart);
+                window.draw(sprites.spriteButtonSettings);
+                window.draw(sprites.spriteButtonAbout);
+                window.draw(sprites.spriteButtonExit);
+                window.draw(sprites.spriteBackgroundDragone);
+            
                 window.draw(text.demo);
                 window.draw(text.version);
                 
@@ -171,3 +167,4 @@ using namespace std;
 
         window.display();
     }
+
