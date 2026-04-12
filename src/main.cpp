@@ -15,7 +15,7 @@ int main() {
 
     Image icon;
 
-    if (!icon.loadFromFile("image/Logo/Icon.png")) {
+    if (!icon.loadFromFile("image/Logo/Nom.png")) {
         cout << "Error loading icon\n";
     }
         window.setIcon(icon);
