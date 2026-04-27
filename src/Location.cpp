@@ -12,9 +12,10 @@ using namespace std;
         vector<Sprite>& obstacleListFly, Clock& obstacleSpawnClock, const vector<Texture>& playerRun,
         GameSound& sound, Sprite& spriteButtonSound, bool& isMuteMusic,Sprite& spriteButtonSettings,bool& isMuteSound,
         Sprite& spriteButtonMusic) {
+            
             if (!event->is<Event::MouseButtonPressed>()) {
                 return;
-        }
+            }
 
         Vector2f mousePosLocationEffects = window.mapPixelToCoords(Mouse::getPosition(window));
 

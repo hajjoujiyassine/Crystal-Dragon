@@ -34,11 +34,12 @@ using namespace std;
                 
                 window.draw(sprites.spriteBackgroundMenu);
                 window.draw(sprites.spriteBackgroundNom);
+                window.draw(sprites.spriteBackgroundDragone);
+
                 window.draw(sprites.spriteButtonStart);
                 window.draw(sprites.spriteButtonSettings);
                 window.draw(sprites.spriteButtonAbout);
                 window.draw(sprites.spriteButtonExit);
-                window.draw(sprites.spriteBackgroundDragone);
             
                 window.draw(text.demo);
                 window.draw(text.version);
@@ -99,11 +100,11 @@ using namespace std;
                         window.draw(text.scoreText);
                         window.draw(text.highScoreText);
 
-                        for (size_t i = 0; i < sprites.obstacleListRun.size(); i++) {
+                        for (int i = 0; i < sprites.obstacleListRun.size(); i++) {
                             window.draw(sprites.obstacleListRun[i]);
                         }
 
-                        for (size_t i = 0; i < sprites.obstacleListFly.size(); i++) {
+                        for (int i = 0; i < sprites.obstacleListFly.size(); i++) {
                             window.draw(sprites.obstacleListFly[i]);
                         }
 
@@ -136,8 +137,8 @@ using namespace std;
                 
                 window.draw(sprites.spriteBackgroundSettings);
                 window.draw(sprites.spriteBackgroundFrame);
-                window.draw(sprites.spriteButtonBack);
                 
+                window.draw(sprites.spriteButtonBack);
                 window.draw(sprites.spriteButtonMusic);
                 window.draw(sprites.spriteButtonSound);
                 
@@ -147,7 +148,6 @@ using namespace std;
                 break;
 
             }
-
 
             case MenuState::About: {
                 
@@ -163,6 +163,7 @@ using namespace std;
                 
                 break;
             }
+        
         }
 
         window.display();
