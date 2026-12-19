@@ -8,8 +8,7 @@
 #include "Sound.h"  
 
 using namespace sf;
-
-    using ViewGame = View;
+using ViewGame = View;
 
         // Make Animation Jump
     ViewGame CreateDisplayView(const RenderWindow& window);

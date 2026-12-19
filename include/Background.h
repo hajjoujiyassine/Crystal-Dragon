@@ -52,11 +52,11 @@ using namespace std;
                 // Player and Obstacle
             vector<Texture> playerRun = vector<Texture>(6);
             vector<Texture> playerJump = vector<Texture>(2);
-            vector<Texture> obstacleFly = vector<Texture>(8);
-            vector<Texture> obstacleRun = vector<Texture>(5);
-
             Texture playerProtect;
             Texture playerCurvature;
+            
+            vector<Texture> obstacleFly = vector<Texture>(8);
+            vector<Texture> obstacleRun = vector<Texture>(5);
 
                 // Import Background
             bool Download();

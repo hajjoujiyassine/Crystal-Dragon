@@ -20,13 +20,17 @@ using namespace std;
             int currentObstacleFly = 0;
             int currentObstacleRun = 0;
 
-                // Animation
+                // Animation player
             void ResetPlayer(Sprite& player, const vector<Texture>& playerRun);
-            void AnimationPlayerRun(Sprite& player, const vector<Texture>& playerRun, bool onGround, bool isCurvature, bool isProtect);
-            void AnimationPlayerJump(Sprite& player, const vector<Texture>& playerJump, bool onGround, bool isCurvature, bool isProtect);
-            void AnimationObstacleFly(vector<Sprite>& obstacleListFly, const vector<Texture>& obstacleFly);
-            void AnimationObstacleRun(vector<Sprite>& obstacleListRun, const vector<Texture>& obstacleRun);
+            void AnimationPlayerRun(Sprite& player, const vector<Texture>& playerRun, 
+                bool onGround, bool isCurvature, bool isProtect);
+            void AnimationPlayerJump(Sprite& player, const vector<Texture>& playerJump, 
+                bool onGround, bool isCurvature, bool isProtect);
             void AnimationProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, 
                 const Texture& playerCurvature, bool& isProtect, bool onGround, bool isCurvature);
-
+                
+                // Animation Obstacle
+            void AnimationObstacleFly(vector<Sprite>& obstacleListFly, const vector<Texture>& obstacleFly);
+            void AnimationObstacleRun(vector<Sprite>& obstacleListRun, const vector<Texture>& obstacleRun);
+            
     };

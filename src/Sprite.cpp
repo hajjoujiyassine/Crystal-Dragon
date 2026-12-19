@@ -261,9 +261,9 @@ using namespace std;
         }
     }
 
-        void GameSprites::SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window) {
-            sprite.setScale({
-                window.getSize().x / static_cast<float>(texture.getSize().x),
-                window.getSize().y / static_cast<float>(texture.getSize().y)
-            });
-        }
+    void GameSprites::SpriteBackground(Sprite& sprite, const Texture& texture, const RenderWindow& window) {
+        sprite.setScale({
+            window.getSize().x / static_cast<float>(texture.getSize().x),
+            window.getSize().y / static_cast<float>(texture.getSize().y)
+        });
+    }

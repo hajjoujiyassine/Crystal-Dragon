@@ -23,7 +23,7 @@ using namespace std;
             if (onGround && !isCurvature && !isProtect &&
                 playerAnimClock.getElapsedTime().asSeconds() > 0.1f) {
                 currentPlayerRun++;
-                if (currentPlayerRun >= static_cast<int>(playerRun.size()))
+                if (currentPlayerRun >= playerRun.size())
                     currentPlayerRun = 0;
 
                 player.setTexture(playerRun[currentPlayerRun]);
@@ -36,11 +36,27 @@ using namespace std;
             if (!onGround && !isProtect &&
                 playerAnimClock.getElapsedTime().asSeconds() > 0.5f) {
                 currentPlayerJump++;
-                if (currentPlayerJump >= static_cast<int>(playerJump.size()))
+                if (currentPlayerJump >= playerJump.size())
                     currentPlayerJump = 0;
 
                 player.setTexture(playerJump[currentPlayerJump]);
                 playerAnimClock.restart();
+            }
+
+        }
+
+        void GameAnimation::AnimationProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, const Texture& playerCurvature, bool& isProtect, bool onGround, bool isCurvature) {
+            
+            if (isProtect && protectClock.getElapsedTime().asSeconds() >= .3f) {
+                isProtect = false;
+
+                if (!onGround) {
+                    player.setTexture(playerJump[currentPlayerJump]);
+                } else if (isCurvature) {
+                    player.setTexture(playerCurvature);
+                } else {
+                    player.setTexture(playerRun[currentPlayerRun]);
+                }
             }
 
         }
@@ -67,7 +83,7 @@ using namespace std;
            
             if (obstacleAnimClockRun.getElapsedTime().asSeconds() > 0.15f) {
                 currentObstacleRun++;
-                if (currentObstacleRun >= static_cast<int>(obstacleRun.size()))
+                if (currentObstacleRun >= obstacleRun.size())
                     currentObstacleRun = 0;
 
                 for (int i = 0; i < obstacleListRun.size(); i++) {
@@ -79,18 +95,3 @@ using namespace std;
 
         }
 
-        void GameAnimation::AnimationProtect(Sprite& player, const vector<Texture>& playerRun, const vector<Texture>& playerJump, const Texture& playerCurvature, bool& isProtect, bool onGround, bool isCurvature) {
-            
-            if (isProtect && protectClock.getElapsedTime().asSeconds() >= .3f) {
-                isProtect = false;
-
-                if (!onGround) {
-                    player.setTexture(playerJump[currentPlayerJump]);
-                } else if (isCurvature) {
-                    player.setTexture(playerCurvature);
-                } else {
-                    player.setTexture(playerRun[currentPlayerRun]);
-                }
-            }
-
-        }
