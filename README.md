@@ -8,6 +8,14 @@
 Crystal Dragon est un jeu 2D style endless runner, developpe en C++ avec SFML.
 Le joueur controle un dragon qui doit eviter des obstacles au sol et dans les airs.
 
+## Screenshot
+
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172817.png.png)
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172831.pngpng.png)
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172841.png)
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172900.png)
+
+
 ## Gameplay
 
 - Objectif: survivre le plus longtemps possible pour augmenter le score.
@@ -44,19 +52,37 @@ Les DLL SFML necessaires sont deja incluses dans ce dossier:
 - `sfml-graphics-3.dll`
 - `sfml-audio-3.dll`
 
-## Recompiler le projet
+## Recompiler le projet (CMake + SFML 3)
 
-Il n'y a pas encore de `CMakeLists.txt` ni de solution Visual Studio dans ce depot.
-Pour recompiler, vous pouvez utiliser `g++` (MinGW) avec SFML installe.
+Ce depot contient maintenant un `CMakeLists.txt`.
 
-Exemple de commande (a adapter selon votre installation SFML):
+### Build statique (sans DLL SFML au runtime)
+
+Prerequis:
+
+- SFML 3 installe (exemple: `C:\SFML`).
+- CMake + MinGW (`g++`) installes.
+
+Commande rapide:
 
 ```powershell
-g++ -std=c++17 -Iinclude src/*.cpp -o CrystalDragon.exe `
-  -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+powershell -ExecutionPolicy Bypass -File .\build-static.ps1
 ```
 
-Selon votre package SFML, les noms de libs peuvent etre suffixes (ex: `-3`).
+Le binaire sera genere dans:
+
+- `CrystalDragon-static.exe` (dans le dossier du projet)
+
+Le dossier de build temporaire est:
+
+- `%TEMP%/CrystalDragon_build_static`
+
+### Build dynamique (optionnel)
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:/SFML -DCRYSTALDRAGON_STATIC_LINKING=OFF
+cmake --build build --config Release
+```
 
 ## Structure du projet
 
@@ -69,5 +95,3 @@ Selon votre package SFML, les noms de libs peuvent etre suffixes (ex: `-3`).
 ## Version
 
 - `Version 1.0.0` & `Demo` (affichee dans le menu du jeu).
-
-
