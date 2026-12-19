@@ -13,8 +13,8 @@ Le joueur controle un dragon qui doit eviter des obstacles au sol et dans les ai
 
 ## Screenshot
 
-![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172817.png.png)
-![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172831.pngpng.png)
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172817.png)
+![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172831.png)
 ![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172841.png)
 ![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172900.png)
 
