@@ -1,7 +1,3 @@
-## Screenshot
-
-![Project Screenshot](screenshot.png)
-
 # Credits
 
 - Ce mini-projet a été réalisé par le binôme Yassin Hajouji et Yahya Ghoun dans le cadre du module de programmation orientée objet utilisant le langage C++.
@@ -13,7 +9,7 @@ Le joueur controle un dragon qui doit eviter des obstacles au sol et dans les ai
 
 ## Screenshot
 
-![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172817.png.png)
+(./image/Game/Screenshot%202026-12-19%20172817.png.png)
 ![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172831.pngpng.png)
 ![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172841.png)
 ![Project Screenshot](./image/Game/Screenshot%202026-12-19%20172900.png)
