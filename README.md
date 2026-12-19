@@ -1,7 +1,3 @@
-## Screenshot
-
-![Project Screenshot](screenshot.png)
-
 # Credits
 
 - Ce mini-projet a été réalisé par le binôme Yassin Hajouji et Yahya Ghoun dans le cadre du module de programmation orientée objet utilisant le langage C++.
