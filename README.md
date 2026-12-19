@@ -1,3 +1,6 @@
+## Screenshot
+
+![Project Screenshot](screenshot.png)
 
 # Credits
 
